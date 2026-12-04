@@ -1,867 +1,342 @@
 [
  {
-  "path": "images/66010195833.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/Archer_MR402__EU_5.20_overview_01_large_20240904091037v18677114508_14_12.jpg",
-  "referer": "https://yversy.com/"
- },
- {
   "path": "images/66010180583.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Archer-MR600-EU_2.0_01_normal_1604970147071e67784927304_26_39.jpg?v=1720246768",
+  "url": "https://api.yversy.com/storage/products/2025-12/Archer-MR600-EU_2.0_01_normal_1604970147071e67784927304_26_39.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010195462.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Archer_GE550_EU_1.0_overview_01_large_20240702074723v36557586003_01_02.jpg?v=1761287052",
+  "url": "https://api.yversy.com/storage/products/2025-12/Archer_GE550_EU_1.0_overview_01_large_20240702074723v36557586003_01_02.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010189992.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20230719055212l86221745903_40_26.jpg?v=1760352005",
+  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20230719055212l86221745903_40_26.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010194682.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Archer_BE6500_US_1.0_overview_01_large_20240704032045l104984235803_21_42.jpg?v=1759213476",
+  "url": "https://api.yversy.com/storage/products/2025-12/Archer_BE6500_US_1.0_overview_01_large_20240704032045l104984235803_21_42.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010194721.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Archer_BE220_US_1.0_overview_01_large_20250214071005f45683388203_21_51.jpg?v=1759213573",
+  "url": "https://api.yversy.com/storage/products/2025-12/Archer_BE220_US_1.0_overview_01_large_20250214071005f45683388203_21_51.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010170771.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Archer-C24_UN_1.0_01_large_20230330073157d150386374204_27_02.jpg?v=1688305437",
+  "url": "https://api.yversy.com/storage/products/2025-12/Archer-C24_UN_1.0_01_large_20230330073157d150386374204_27_02.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010152650.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Archer-MR200_EU_5.0_01_large_1616480223909o52013562504_26_46.jpg?v=1688313453",
+  "url": "https://api.yversy.com/storage/products/2025-12/Archer-MR200_EU_5.0_01_large_1616480223909o52013562504_26_46.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010183094.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Archer_T2U_Nano_EU_3.0_01_large_1536928386841s109712771604_12_32.jpg?v=1692727011",
+  "url": "https://api.yversy.com/storage/products/2025-12/Archer_T2U_Nano_EU_3.0_01_large_1536928386841s109712771604_12_32.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010190616.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/NX200_EU_1.0_overview_01_large_20240226020306n58662355003_38_58.jpg?v=1731928498",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197883.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/NE200-Outdoor_EU_1.0_overview_02_normal_20250521034500f160843513403_03_49.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197983.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-06/Deco_PX10%282-3_pack%29_EU_1.0_overview_01_3-pack_large_20251120011602e146792311309_43_01.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197990.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-06/Deco_BE25-Outdoor_EU_1.0_overview_1_large_20250208094019r133207057009_36_08.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010187393.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/Deco-M4-%281-pack%29-Flarge1560310831908glarge_1587022112332C29382631801_22_56.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010180585.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/Deco_E4%282-pack%29_EU_V1.0_01_large_1557371072621a73438700111_51_03.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195447.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/01-3_large_20231213092559c45148066501_02_14.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/NX200_EU_1.0_overview_01_large_20240226020306n58662355003_38_58.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184656.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20221008072944s79633928904_12_05.jpg?v=1692816253",
+  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20221008072944s79633928904_12_05.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010190771.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Deco_X10_1-pack__Overview_01_large_20230724013349g166947086503_36_40.jpg?v=1734967439",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010189195.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/deco_x90additive-1-1681-82-600x600171207211312_45_47.webp",
+  "url": "https://api.yversy.com/storage/products/2025-12/Deco_X10_1-pack__Overview_01_large_20230724013349g166947086503_36_40.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184648.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20221028065817i_large_20221116224034j41588893704_11_55.jpg?v=1692816454",
+  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20221028065817i_large_20221116224034j41588893704_11_55.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010189976.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Deco_X10_2-pack__Overview_01_normal_20230724015239y172231539303_41_18.jpg?v=1727341080",
+  "url": "https://api.yversy.com/storage/products/2025-12/Deco_X10_2-pack__Overview_01_normal_20230724015239y172231539303_41_18.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010190770.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Deco-BE65_EU_US_1_large_20240524080156u46335454003_36_46.jpg?v=1734953539",
+  "url": "https://api.yversy.com/storage/products/2025-12/Deco-BE65_EU_US_1_large_20240524080156u46335454003_36_46.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010194693.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Deco-X50-4G_Overview_2207_01_large_20231103014654g59558060103_08_47.jpg?v=1759821660",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197225.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/MB520-5G_EU_1.0_overview_01_large20250609021006178660594603_16_16.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010199278.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-10/EAP787_UN_1.0_overview_01_large_20250612081530a48345231108_58_59.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010199277.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-10/EAP670_EU_3.0_overview_01_large_20260205040638p98012175508_47_23.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010199276.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-10/EAP655-Wall_UN_1.20_overview_01_large_20251226065552w190851213007_42_59.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198891.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-07/EAP727_UNI_1.0_overview_01_large_20251215082409r162728163208_37_24.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010145204.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/01_large_20250109111654y136225064307_55_58.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195933.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/EAP720_EU_1.0_overview_01_large_20250912094322r162331356707_59_52.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196408.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/overview_01_large_20250110070739m139347699601_45_05.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/Deco-X50-4G_Overview_2207_01_large_20231103014654g59558060103_08_47.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187421.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/EAP650-Wall_EU_1.0_01_large_20220602023828r129128175504_00_02.jpg?v=1708520611",
+  "url": "https://api.yversy.com/storage/products/2025-12/EAP650-Wall_EU_1.0_01_large_20220602023828r129128175504_00_02.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010152582.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/EAP225_EU_2.0_02_large_1509499465284o158022434304_26_15.jpg?v=1688315640",
+  "url": "https://api.yversy.com/storage/products/2025-12/EAP225_EU_2.0_02_large_1509499465284o158022434304_26_15.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010189990.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/EAP610-Outdoor_UN_1.0_WiFi_6_Outdoor_Access_Point_2.2_Outdoor_WiFi_large_1627383386188c190567778503_40_33.jpg?v=1727346075",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010113744.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/TL-SG1005D%28UN%2980-02_1556099756173t142055044301_55_16.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010126168.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/TL-SG108%28UN%293.0_01_large_1516617291361v101843101311_03_34.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/EAP610-Outdoor_UN_1.0_WiFi_6_Outdoor_Access_Point_2.2_Outdoor_WiFi_large_1627383386188c190567778503_40_33.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010182452.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/TL-SL1218MP_UN_2.0_Overview_01_large_1595313598322t104354246104_27_33.jpg?v=1688154268",
+  "url": "https://api.yversy.com/storage/products/2025-12/TL-SL1218MP_UN_2.0_Overview_01_large_1595313598322t104354246104_27_33.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010112818.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/TL-SF1016D_UN_7.0_01_large_1576225058429a137809089904_28_28.jpg?v=1688138179",
+  "url": "https://api.yversy.com/storage/products/2025-12/TL-SF1016D_UN_7.0_01_large_1576225058429a137809089904_28_28.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010166920.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/TL-SF1024D_UN_3.0_01_large_1508816868504j9190023304_28_20.jpg?v=1688138636",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195478.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/TL-SG105PP-M2_1_large_20240130083905e144131929009_14_31.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198725.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-08/ES208GP_UN_1.0_overview_01_large_20250627090955b163260612007_46_39.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197887.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/ES205GP_UN_1.0_01_large_20240329002329d125626634801_06_56.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195453.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/ES206GP_UN_1.0_overview_01_large_20241217065423k2750081809_43_09.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195451.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/ES205G_UN_1.0_01_large_20240418171448z31365271909_47_01.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195467.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/ES208G_UN_1.0_overview_01_large_20241230012336i21675050709_38_29.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197885.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/ES228GP_UN_1.0_overview_01_large_20250827061654v167076009601_24_06.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197886.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/ES216G_UN_1.0_overview_01_large_20241231112549u210093166401_18_06.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197242.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/ES210GP_UN_1.0_overview_01_large_20250527020808z65378806301_13_58.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198839.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-07/1_normal_20230915080435t143403398305_50_47.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197133.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/1144273574009_41_03.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197131.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/1180949521509_57_55.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010194706.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/1136755271607_37_01.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195457.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/124574330212_53_33.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/TL-SF1024D_UN_3.0_01_large_1508816868504j9190023304_28_20.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184692.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_T110_01_large_20220616080551y191921573304_10_25.jpg?v=1694164280",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195456.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/02_large_20240605225453u102747191709_37_43.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_T110_01_large_20220616080551y191921573304_10_25.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010189994.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20230725013923k164843983303_40_10.jpg?v=1729069645",
+  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20230725013923k164843983303_40_10.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184662.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Tapo-S210_EU_-1.0-product_image_large_20220810094811k212462442004_10_46.png?v=1694163728",
+  "url": "https://api.yversy.com/storage/products/2025-12/Tapo-S210_EU_-1.0-product_image_large_20220810094811k212462442004_10_46.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184663.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/overview_01_large_20230105093435s210858893804_10_41.jpg?v=1694163951",
+  "url": "https://api.yversy.com/storage/products/2025-12/overview_01_large_20230105093435s210858893804_10_41.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184694.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_T315_1_large_20221212093300h186895593704_10_07.jpg?v=1694164565",
+  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_T315_1_large_20221212093300h186895593704_10_07.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184691.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_T100_1.0_large_20220627025438f189376288504_10_32.png?v=1694164055",
+  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_T100_1.0_large_20220627025438f189376288504_10_32.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187693.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_L900-5_EU_1.0-Web-2_normal_20250523062045i173106418503_22_36.jpg?v=1751318897",
+  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_L900-5_EU_1.0-Web-2_normal_20250523062045i173106418503_22_36.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184660.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Overview_01_large_20220720031630y176525974204_10_54.jpg?v=1694163258",
+  "url": "https://api.yversy.com/storage/products/2025-12/Overview_01_large_20220720031630y176525974204_10_54.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010195476.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/04_large_20230412092045b202096245603_00_29.png?v=1762328028",
+  "url": "https://api.yversy.com/storage/products/2025-12/04_large_20230412092045b202096245603_00_29.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187617.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_P100_EU_1.2_1_pack_large_20250115012353i117204864203_22_19.png?v=1751318474",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010194702.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/149949613409_36_46.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/Tapo_P100_EU_1.2_1_pack_large_20250115012353i117204864203_22_19.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187691.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Tapo-L920-5_overview_01_normal_20241101031252y49486431403_22_29.jpg?v=1751318666",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010193648.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-01/53dbdd4e-45c5-11f0-9d53-7c10c942beb5_3e38a2ae-45ed-11f0-9d53-7c10c942beb5131575893604_25_25.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010193645.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-10/NVR4032H_UN_1.0_normal_20221228071759t208054613801_08_28.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198709.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-10/InSight_S445S_UN_B_1.0_overvie_01_normal_20260727084415k61898243107_04_09.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198841.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-07/InSight_S355_UN_1.0_overview_01_normal_20240914012923k60121932505_39_36.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197979.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-08/02_large_20240828084722v144572182507_48_39.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196943.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/1119553451405_59_08.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196941.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/1148690278807_14_30.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196937.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/1176716677508_20_15.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196936.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/1213131868008_24_57.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197835.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/197227419706_27_03.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197794.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/1540288707_01_34.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195487.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/1207704280209_33_56.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195855.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/EasyCam_C420_UN_1.0_overview_1_large_20250318100037x146377238510_19_46.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195848.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-01/68674b03-be2b-11f0-87a4-000c29e522c6_68674b07-be2b-11f0-87a4-000c29e522c6201748999404_25_47.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196007.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/176212394606_58_57.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010187419.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-01/48cb05cf-c71a-11ee-9d0b-7c10c942beb5_68c2a371-c7ec-11ee-9d0b-7c10c942beb574408932204_25_28.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195857.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/%E1%83%A140154613310_49_22.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010190933.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/18138865910_30_42.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195856.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/1163021329311_37_12.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/Tapo-L920-5_overview_01_normal_20241101031252y49486431403_22_29.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010195470.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_b50314a7-7821-4dbe-be87-d92b5b1aa8e262789269502_59_11.jpg?v=1761284897",
+  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_b50314a7-7821-4dbe-be87-d92b5b1aa8e262789269502_59_11.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010193149.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_7a2366f5-3122-43db-a02c-8271aff3ac3b89809422402_59_20.jpg?v=1761285349",
+  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_7a2366f5-3122-43db-a02c-8271aff3ac3b89809422402_59_20.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010195471.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_68f42fec-3328-4ec1-9835-5f320f9d83aa180927458502_59_08.jpg?v=1761284795",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010193150.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/158932091511_17_36.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_68f42fec-3328-4ec1-9835-5f320f9d83aa180927458502_59_08.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010195469.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_20961b43-dc6e-46b1-81d2-bd990e267da1105302856002_59_15.jpg?v=1761285038",
+  "url": "https://api.yversy.com/storage/products/2025-12/InSight_S385_UN_1.0_overview_01_large_20240914013105r_20961b43-dc6e-46b1-81d2-bd990e267da1105302856002_59_15.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010193148.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20240927062511h120001178703_08_43.jpg?v=1759827941",
+  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20240927062511h120001178703_08_43.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010193646.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/1_normal_20240920012358g77967386403_19_58.jpg?v=1759151157",
+  "url": "https://api.yversy.com/storage/products/2025-12/1_normal_20240920012358g77967386403_19_58.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187418.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/VIGI_NVR1004-4P_UN_1.0_01_large_20240117080103z6145365203_37_21.jpg?v=1732816329",
+  "url": "https://api.yversy.com/storage/products/2025-12/VIGI_NVR1004-4P_UN_1.0_01_large_20240117080103z6145365203_37_21.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187422.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20231109024249a161295502303_51_52.jpg?v=1726642447",
+  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20231109024249a161295502303_51_52.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010193644.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/VIGI_NVR2016H-16P_UN_1.0_overview_01_large_20240805021719v204669244203_21_59.jpg?v=1751317492",
+  "url": "https://api.yversy.com/storage/products/2025-12/VIGI_NVR2016H-16P_UN_1.0_overview_01_large_20240805021719v204669244203_21_59.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010178515.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/NVR1008H_UN__1.0_01_large_1599113224539u210060423604_23_30.jpg?v=1689253280",
+  "url": "https://api.yversy.com/storage/products/2025-12/NVR1008H_UN__1.0_01_large_1599113224539u210060423604_23_30.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010178517.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/NVR1016H_UN_-1.0-1_large_1614068236928n116332575604_23_22.jpg?v=1689253596",
+  "url": "https://api.yversy.com/storage/products/2025-12/NVR1016H_UN_-1.0-1_large_1614068236928n116332575604_23_22.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010193647.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/VIGI-NVR2016H-16MP_UN_2.0_01_large_20240903075800q186077214803_22_03.jpg?v=1751317603",
+  "url": "https://api.yversy.com/storage/products/2025-12/VIGI-NVR2016H-16MP_UN_2.0_01_large_20240903075800q186077214803_22_03.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187426.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/1_normal_20230406024613y53746008003_39_52.jpg?v=1727331176",
+  "url": "https://api.yversy.com/storage/products/2025-12/1_normal_20230406024613y53746008003_39_52.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010190782.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20230914020751n112299457403_35_36.jpg?v=1734969580",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010182793.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/119435233807_28_00.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20230914020751n112299457403_35_36.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010187695.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20230511110203j76567979503_37_24.jpg?v=1732815756",
+  "url": "https://api.yversy.com/storage/products/2025-12/01_large_20230511110203j76567979503_37_24.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010193757.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/VIGI_NVR1004H_US_1.0_01_large_20231108035541c78776751503_22_06.jpg?v=1751317747",
+  "url": "https://api.yversy.com/storage/products/2025-12/VIGI_NVR1004H_US_1.0_01_large_20231108035541c78776751503_22_06.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010182463.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20220727093914j_81762c93-5378-4c05-a6e0-13444eed6b1994794442904_23_43.jpg?v=1689252599",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010182795.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/1180528805007_44_45.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195489.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/1169741944206_50_21.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010190784.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/137544050301_22_48.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010182461.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/1212989717207_57_18.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20220727093914j_81762c93-5378-4c05-a6e0-13444eed6b1994794442904_23_43.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010195486.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/0_normal_20221121061021d45985592802_59_38.jpg?v=1761545364",
+  "url": "https://api.yversy.com/storage/products/2025-12/0_normal_20221121061021d45985592802_59_38.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010189988.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20240520090937w60646354703_40_50.jpg?v=1727348637",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010187415.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/160627547608_51_58.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/1_large_20240520090937w60646354703_40_50.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184232.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/513V16yrc2L._AC_SL1280136064735204_14_52.jpg?v=1694162783",
+  "url": "https://api.yversy.com/storage/products/2025-12/513V16yrc2L._AC_SL1280136064735204_14_52.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010184231.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/skyhawk-2tb-front-600x600136506093503_02_39.png?v=1760596106",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010193477.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/4%E1%83%A2%E1%83%91_183222787905_55_17.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198662.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-08/Screenshot_2026-08-25_122143122964343708_22_03.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198392.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-08/Screenshot_2026-08-25_12254384965334608_26_36.jpg",
+  "url": "https://api.yversy.com/storage/products/2025-12/skyhawk-2tb-front-600x600136506093503_02_39.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010180428.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/ktc-product-usb-dtxm-64gb-3-zm-lg49196355004_33_40.jpg?v=1687649299",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198274.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/f0f7481f-1a79-4dd7-820c-3b3f4df781db.jpg_560xaf170830975708_06_10.jpg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196852.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/US18_02-1112706842702_25_53.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195060.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/b84f8f56-97a1-11f0-9d5d-7c10c942beb5_b84f8f58-97a1-11f0-9d5d-7c10c942beb5164667778606_57_42.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010186443.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/e06968c2-8db6-11ee-9d05-7c10c942beb5_e06968c4-8db6-11ee-9d05-7c10c942beb5102544490206_57_42.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196848.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/8f485a05-fb3c-11f0-87bc-000c29e522c6_ebc522d8-fcd8-11f0-87bc-000c29e522c68602099306_57_42.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010184093.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Netac-US11-3.2-Dual-Drive-Metal-Type-C-OTG-USB-32GB-2206430030403_58_17.webp?v=1727687098",
+  "url": "https://api.yversy.com/storage/products/2025-12/ktc-product-usb-dtxm-64gb-3-zm-lg49196355004_33_40.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010178344.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/edf0e92e-1000-4b8e-9182-3f81124dc316_03d4f2b4-2223-4925-a553-d88cdd8266c878156881504_33_07.jpg?v=1687688517",
+  "url": "https://api.yversy.com/storage/products/2025-12/edf0e92e-1000-4b8e-9182-3f81124dc316_03d4f2b4-2223-4925-a553-d88cdd8266c878156881504_33_07.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010195083.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/16255fba-2111-49c5-858c-85ae12bb2fef_4499aec0-d6bd-4207-99df-dc019b267a88212425128003_07_52.jpg?v=1759902892",
+  "url": "https://api.yversy.com/storage/products/2025-12/16255fba-2111-49c5-858c-85ae12bb2fef_4499aec0-d6bd-4207-99df-dc019b267a88212425128003_07_52.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010181280.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/ktc-product-usb-dtmc3g2-128gb-3-zm-lg82293843504_33_58.jpg?v=1687648813",
+  "url": "https://api.yversy.com/storage/products/2025-12/ktc-product-usb-dtmc3g2-128gb-3-zm-lg82293843504_33_58.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010179625.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/ktc-product-usb-dtmc3g2-64gb-3-zm-lg96145972204_33_51.jpg?v=1687648869",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195115.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/857dee89-986b-11f0-9d5d-7c10c942beb5_9b845437-99e6-11f0-9d5d-7c10c942beb5211954127302_29_17.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195116.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/857dee8b-986b-11f0-9d5d-7c10c942beb5_9b845434-99e6-11f0-9d5d-7c10c942beb5132240376002_29_16.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195117.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/857dee8d-986b-11f0-9d5d-7c10c942beb5_9b845435-99e6-11f0-9d5d-7c10c942beb5135648384402_29_16.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010195118.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/857dee8f-986b-11f0-9d5d-7c10c942beb5_9b845436-99e6-11f0-9d5d-7c10c942beb5206226279202_29_17.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010200598.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-11/pasted-image-2026-11-20T13-45-05126835884906_05_35.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010200183.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-11/Photo_1_%285%29208137183512_27_11.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010200181.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-10/Photo_1_%285%2928311871107_42_57.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010200180.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-10/Photo_1_%285%29139071160207_42_19.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010196925.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/993d2ba8-fdc6-11f0-87bc-000c29e522c6_993d2baa-fdc6-11f0-87bc-000c29e522c6126916796806_58_30.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010200743.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-11/pasted-image-2026-11-26T06-54-27167501627910_21_39.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010200741.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-11/db814d3b-08ae-4187-8b8f-8852c8821dc995479137610_08_14.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010193766.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-08/c368fdd8-9425-4566-a4de-e6e45a72984c_Thumb54160712412_21_17.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010193765.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-09/95ff0096-18d2-4873-b474-81e4842ec13e_Thumb98485887807_01_18.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010198453.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-09/Fire_Legend_QH31s_-_152761009801_37_02.png",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197285.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/1165597650412_40_29.webp",
+  "url": "https://api.yversy.com/storage/products/2025-12/ktc-product-usb-dtmc3g2-64gb-3-zm-lg96145972204_33_51.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010185553.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/LOGITECHWirelessPresenterR400-EMEA197616489603_51_35.jpg?v=1726647473",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197919.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/PIC_2025052226_31eac852915181930201_46_21.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197909.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/PIC_2025063034_42b63180334761811309_06_53.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197908.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/PIC_2025040913_bf1c3635297450288809_17_39.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010192239.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/PIC_2025010358_f68a3320499511302001_45_47.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010192238.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-02/PIC_2025010331_3de6f2190163097727609_45_15.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010179715.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/PIC_2026012110_43fd0752032067293610_39_08.webp",
+  "url": "https://api.yversy.com/storage/products/2025-12/LOGITECHWirelessPresenterR400-EMEA197616489603_51_35.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010189403.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/Mouse-Genius-Scorpion-M700-31040009400-008853-197852095303_55_31.png?v=1726489807",
+  "url": "https://api.yversy.com/storage/products/2025-12/Mouse-Genius-Scorpion-M700-31040009400-008853-197852095303_55_31.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010186676.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/MMGEE05UGB00_1212449959704_02_56.jpg?v=1702414934",
+  "url": "https://api.yversy.com/storage/products/2025-12/MMGEE05UGB00_1212449959704_02_56.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010164600.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/d39792f2-10fa-11ea-816d-7824afd6f196_d39792f4-10fa-11ea-816d-7824afd6f196.resize159355836804_20_15.jpg?v=1694157700",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010143172.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/PIC_2024122541_e7a851753159249250910_08_03.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010140575.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/PIC_2024122536_bbd263100196589403409_21_19.webp",
+  "url": "https://api.yversy.com/storage/products/2025-12/d39792f2-10fa-11ea-816d-7824afd6f196_d39792f4-10fa-11ea-816d-7824afd6f196.resize159355836804_20_15.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010189404.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/2-709648-5277-500x500203545200703_53_54.png?v=1744817552",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010189388.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/genius_nx_7015_black_01_195J58182392151106_47_01.webp",
+  "url": "https://api.yversy.com/storage/products/2025-12/2-709648-5277-500x500203545200703_53_54.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010140564.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/I15253141258422404_42_18.jpg?v=1724883109",
+  "url": "https://api.yversy.com/storage/products/2025-12/I15253141258422404_42_18.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010140566.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/I21191176756109104_42_20.jpg?v=1685986220",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010140565.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/PIC_2024122539_12112738716964557206_39_44.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197900.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/PIC_2025010252_c9ac0739146776257908_32_31.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197906.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-04/PIC_2025010238_f4b9c600562700448701_38_35.webp",
+  "url": "https://api.yversy.com/storage/products/2025-12/I21191176756109104_42_20.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010182287.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/GeniusErgo8200S_5169960956703_55_28.jpg?v=1726490179",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010182286.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/PIC_2024122401_fa31b5267132517026911_14_15.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010192231.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/4e26231a-f442-11ef-9d37-7c10c942beb5_4e26231c-f442-11ef-9d37-7c10c942beb5145788562402_29_14.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010192233.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/4e262320-f442-11ef-9d37-7c10c942beb5_4e262322-f442-11ef-9d37-7c10c942beb585110278502_29_14.jpeg",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010189393.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-03/PIC_2024082111_9d621701101240182910_05_10.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010189392.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/MOUGENE9000SPLB-1-lg150607272503_55_44.webp?v=1726490627",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197904.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/PIC_2025070304_73f372346126955052709_26_34.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010197907.jpg",
-  "url": "https://api.yversy.com/storage/products/2026-05/PIC_2025092420_879b16037204934951008_35_22.webp",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010172836.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/0189342_logitech-wireless-mouse-m171-red_550190414232204_43_15.webp?v=1724881840",
+  "url": "https://api.yversy.com/storage/products/2025-12/GeniusErgo8200S_5169960956703_55_28.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010172835.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/MO-LM171BL-161743721304_43_09.png?v=1724881918",
+  "url": "https://api.yversy.com/storage/products/2025-12/MO-LM171BL-161743721304_43_09.webp",
   "referer": "https://yversy.com/"
  },
  {
   "path": "images/66010182604.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/I1196896527957604_43_00.jpg?v=1724883550",
-  "referer": "https://yversy.com/"
- },
- {
-  "path": "images/66010184076.jpg",
-  "url": "https://api.yversy.com/storage/products/2025-12/m220-charcoal-gallery-1204905295904_00_21.webp?v=1707407566",
+  "url": "https://api.yversy.com/storage/products/2025-12/I1196896527957604_43_00.webp",
   "referer": "https://yversy.com/"
  }
 ]
