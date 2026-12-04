@@ -62,7 +62,10 @@ const CATEGORIES = [
         ['net_ip_phones', 'IP ტელეფონები']
     ] },
     { id: 'smart_home', icon: 'home', name: { ka: 'ჭკვიანი სახლი', en: 'Smart home', ru: 'Умный дом' }, subs: [
-        ['smart_cameras', 'Wi-Fi კამერები'], ['robot_vacuums', 'რობოტი მტვერსასრუტები'], ['robot_vacuum_acc', 'რობოტი მტვერსასრუტის აქსესუარები']
+        ['smart_cameras', 'Wi-Fi კამერები'], ['cctv_cameras', 'სათვალთვალო IP კამერები (VIGI)'], ['cctv_nvr', 'ვიდეოჩამწერები (NVR)'],
+        ['smart_doorbells', 'ჭკვიანი კარის ზარები'], ['smart_plugs', 'ჭკვიანი როზეტები'], ['smart_lights', 'ჭკვიანი განათება'],
+        ['smart_sensors', 'სენსორები, ჰაბები და ჭკვიანი ჩამრთველები'],
+        ['robot_vacuums', 'რობოტი მტვერსასრუტები'], ['robot_vacuum_acc', 'რობოტი მტვერსასრუტის აქსესუარები']
     ] },
     { id: 'Electrical energy', icon: 'zap', name: { ka: 'ელ. ენერგია', en: 'Power & batteries', ru: 'Электропитание' }, subs: [
         ['External chargers', 'გარე დამტენები'], ['Power strip', 'დენის დამაგრძელებლები'], ['Ups', 'UPS უწყვეტი ენერგია']
