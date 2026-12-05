@@ -344,14 +344,9 @@
 "code": "18008-30"
 },
 "5498": {
-"ok": true,
+"ok": false,
 "code": "18028-30",
-"out": "images/horeca/b-18028-30.jpg",
-"src": "https://cdn.shopify.com/s/files/1/0706/8110/0501/files/1181051.jpg?v=1740145533",
-"size": [
-946,
-942
-]
+"error": "არასწორი დამთხვევა"
 },
 "5540": {
 "ok": false,
@@ -414,14 +409,9 @@
 "code": "44949-17"
 },
 "5840": {
-"ok": true,
+"ok": false,
 "code": "49728-00",
-"out": "images/horeca/b-49728-00.jpg",
-"src": "https://cdn.shopify.com/s/files/1/0706/8110/0501/files/8008770_f2f20ae2-ea25-4324-8da3-b0efd9eb197e.jpg?v=1783472073",
-"size": [
-964,
-326
-]
+"error": "არასწორი დამთხვევა"
 },
 "5844": {
 "ok": false,
@@ -852,14 +842,9 @@
 "code": "67303-10"
 },
 "6032": {
-"ok": true,
+"ok": false,
 "code": "67303-11",
-"out": "images/horeca/b-67303-11.jpg",
-"src": "https://cdn.shopify.com/s/files/1/0706/8110/0501/files/33004a60-6bd8-4877-ae18-f3b34c411695_b7c62a53-f9bc-43df-8a54-22deaf0470b5.jpg?v=1741138568",
-"size": [
-949,
-720
-]
+"error": "არასწორი დამთხვევა"
 },
 "6033": {
 "ok": false,
@@ -934,14 +919,9 @@
 "code": "67305-10"
 },
 "6051": {
-"ok": true,
+"ok": false,
 "code": "67305-11",
-"out": "images/horeca/b-67305-11.jpg",
-"src": "https://cdn.shopify.com/s/files/1/0706/8110/0501/files/33004a60-6bd8-4877-ae18-f3b34c411695_0b7afe31-65a8-459b-9d6b-6b680ad295c8.jpg?v=1741138571",
-"size": [
-949,
-720
-]
+"error": "არასწორი დამთხვევა"
 },
 "6052": {
 "ok": false,
@@ -952,14 +932,9 @@
 "code": "67305-29"
 },
 "6054": {
-"ok": true,
+"ok": false,
 "code": "67305-30",
-"out": "images/horeca/b-67305-30.jpg",
-"src": "https://cdn.shopify.com/s/files/1/0706/8110/0501/files/acbcc15b-c105-46f2-9c45-f8b741868a39.jpg?v=1741130475",
-"size": [
-917,
-564
-]
+"error": "არასწორი დამთხვევა"
 },
 "6055": {
 "ok": false,
