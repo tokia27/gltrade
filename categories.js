@@ -73,6 +73,32 @@ const CATEGORIES = [
     { id: 'Hotel', icon: 'bell', name: { ka: 'სასტუმროს ინვენტარი', en: 'Hotel supplies', ru: 'Гостиничный инвентарь' }, subs: [
         ['amenities', 'ერთჯერადი სასტუმროს აქსესუარები'], ['steam_iron', 'ორთქლის უთო']
     ] },
+    { id: 'horeca', icon: 'cup', name: { ka: 'ჰორეკა ჭურჭელი', en: 'HoReCa tableware', ru: 'Посуда HoReCa' }, subs: [
+        ['h_tableware', 'სერვირება'],
+        ['h_plates', 'თეფშები', 'h_tableware'],
+        ['h_bowls', 'ჯამები და თასები', 'h_tableware'],
+        ['h_platters', 'ლანგრები და სერვირების ჭურჭელი', 'h_tableware'],
+        ['h_cups', 'ფინჯნები, კათხები და ლამბაქები', 'h_tableware'],
+        ['h_cutlery', 'დანა-ჩანგალი', 'h_tableware'],
+        ['h_jugs', 'ჩაიდნები, გრაფინები და ქილები', 'h_tableware'],
+        ['h_condiments', 'სამარილეები, საფქვავები და სოუსის ბოთლები', 'h_tableware'],
+        ['h_glass', 'მინის ჭურჭელი'],
+        ['h_wine', 'ღვინის და შამპანურის ბოკალები', 'h_glass'],
+        ['h_cocktail_glass', 'კოქტეილის ჭიქები', 'h_glass'],
+        ['h_tumblers', 'ჭიქები (ჰაიბოლი, ოლდ ფეშენი, შოთი, ლუდი)', 'h_glass'],
+        ['h_bar', 'ბარის ინვენტარი'],
+        ['h_bar_tools', 'შეიკერები, ჯიგერები და სტრეინერები', 'h_bar'],
+        ['h_ice', 'ყინულის და შამპანურის სათლები', 'h_bar'],
+        ['h_barista', 'ბარისტას ინვენტარი', 'h_bar'],
+        ['h_picks', 'ჩხირები, საწრუპები და ერთჯერადი', 'h_bar'],
+        ['h_kitchen', 'სამზარეულო'],
+        ['h_cookware', 'ქვაბები და ტაფები', 'h_kitchen'],
+        ['h_gn', 'GN კონტეინერები და ფოლადის ჭურჭელი', 'h_kitchen'],
+        ['h_knives', 'სამზარეულოს დანები', 'h_kitchen'],
+        ['h_tools', 'სამზარეულოს ხელსაწყოები', 'h_kitchen'],
+        ['h_pastry', 'საკონდიტრო და საცხობი ინვენტარი', 'h_kitchen'],
+        ['h_buffet', 'ბუფეტი და სერვირების აქსესუარები', 'h_kitchen']
+    ] },
     { id: 'disposables', icon: 'cup', name: { ka: 'ერთჯერადი პროდუქცია', en: 'Disposable products', ru: 'Одноразовая продукция' }, subs: [
         ['disposable_tableware', 'ერთჯერადი ჭურჭელი'], ['disposable_cups', 'ერთჯერადი ჭიქები და აქსესუარები'], ['packaging', 'შესაფუთი მასალები'], ['disposable_containers', 'ერთჯერადი კონტეინერები']
     ] },
