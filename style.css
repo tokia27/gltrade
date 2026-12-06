@@ -176,6 +176,31 @@ button { cursor: pointer; }
 .logo:hover { color: var(--ink); }
 .logo.light { color: #FFFFFF; }
 .logo.light span { color: #A5C0FF; }
+
+/* საახალწლო ქუდი ლოგოზე — 15 იანვრის შემდეგ თავისით ქრება (index.html-ის სკრიპტი) */
+.ny-hat, .ny-star { display: none; }
+.ny-logo { position: relative; }
+.ny-logo .ny-hat {
+  display: block; position: absolute; left: -13px; top: -15px; width: 34px; height: auto;
+  transform: rotate(-20deg); transform-origin: 50% 100%; pointer-events: none;
+}
+.ny-logo:hover .ny-hat { animation: ny-hop .5s ease; }
+.ny-pom { transform-origin: 12px 12px; animation: ny-swing 1.8s ease-in-out infinite alternate; }
+.ny-logo .ny-star {
+  display: block; position: absolute; font-style: normal; font-size: 10px; line-height: 1;
+  color: #F2A516; pointer-events: none; animation: ny-twinkle 1.4s ease-in-out infinite alternate;
+}
+.ny-logo .s1 { left: -18px; top: -4px; }
+.ny-logo .s2 { left: 24px; top: -12px; animation-delay: .5s; }
+.ny-logo .s3 { left: 6px; top: -20px; font-size: 8px; animation-delay: .9s; }
+@keyframes ny-swing { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes ny-twinkle { from { opacity: .2; transform: scale(.6); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes ny-hop {
+  0% { transform: rotate(-20deg) translateY(0); }
+  40% { transform: rotate(-26deg) translateY(-6px); }
+  100% { transform: rotate(-20deg) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) { .ny-pom, .ny-star, .ny-logo:hover .ny-hat { animation: none; } }
 .hnav { display: flex; gap: 18px; flex-shrink: 0; white-space: nowrap; font-size: 15px; font-weight: 600; }
 .hnav a { color: var(--ink); padding: 6px 0; border-bottom: 2px solid transparent; }
 .hnav a:hover, .hnav a.active { color: var(--accent); border-bottom-color: var(--accent); }

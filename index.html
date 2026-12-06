@@ -91,7 +91,8 @@
   <div class="header-inner">
     <button class="icon-btn only-mobile" type="button" onclick="openDrawer()" aria-label="მენიუ"><svg class="ic"><use href="#i-menu"/></svg></button>
 
-    <a href="/" class="logo" onclick="return go(event, '/')" aria-label="GLTrade — მთავარი">GL<span>Trade</span></a>
+    <a href="/" class="logo ny-logo" onclick="return go(event, '/')" aria-label="GLTrade — მთავარი">GL<span>Trade</span><svg class="ny-hat" viewBox="0 0 80 70" aria-hidden="true"><path d="M8 52 C18 20 40 6 62 14 C54 22 50 34 52 52 Z" fill="#E0262C"/><g transform="translate(56 6)"><g class="ny-pom"><circle cx="12" cy="12" r="8" fill="#fff" stroke="#D9D9D9" stroke-width="1.5"/></g></g><rect x="2" y="48" width="58" height="13" rx="6.5" fill="#fff" stroke="#D9D9D9" stroke-width="1.5"/></svg><i class="ny-star s1" aria-hidden="true">✦</i><i class="ny-star s2" aria-hidden="true">✦</i><i class="ny-star s3" aria-hidden="true">✦</i></a>
+    <script>if (Date.now() > new Date('2027-01-16T00:00:00+04:00').getTime()) document.querySelectorAll('.ny-logo').forEach(function (a) { a.classList.remove('ny-logo'); });</script>
 
     <nav class="hnav" aria-label="მთავარი მენიუ">
       <a href="/produqcia/" data-page="catalog" onclick="return go(event, '/produqcia/')" data-i18n="navCatalog">პროდუქცია</a>
