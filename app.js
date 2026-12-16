@@ -118,7 +118,7 @@ const translations = {
         termsMainTitle: "📜 ჩვენი მომსახურების პირობები",
         termsIntro: "ჩვენი კომპანია იურიდიულ და ფიზიკურ პირებს სთავაზობს საოფისე ნივთების ონლაინ შეძენას და უფასო მიტანის სერვისს თბილისის მასშტაბით.",
         termsOrderTitle: "1. შეკვეთის განთავსება",
-        termsOrderRule1: "შეკვეთის მინიმალური ჯამური ღირებულება შეადგენს 50 ლარს. თუ შეკვეთაში საბეჭდი ქაღალდია, მისი ღირებულება უნდა იყოს არანაკლებ 200 ლარი — ამ შემთხვევაში სხვა პროდუქციაზე მინიმალური ლიმიტი აღარ მოქმედებს და შეგიძლიათ დაამატოთ ნებისმიერი პროდუქტი, თუნდაც ერთი ცალი.",
+        termsOrderRule1: "შეკვეთის მინიმალური ჯამური ღირებულება შეადგენს 50 ლარს. თუ შეკვეთაში საბეჭდი ქაღალდია, მისი ღირებულება უნდა იყოს არანაკლებ 200 ლარი — ამ შემთხვევაში სხვა პროდუქციაზე მინიმალური ლიმიტი აღარ მოქმედებს და შეგიძლიათ დაამატოთ ნებისმიერი პროდუქტი, თუნდაც ერთი ცალი. თუ სხვა პროდუქციის ღირებულება 50 ლარს აღწევს, საბეჭდი ქაღალდის შეკვეთა შესაძლებელია მინიმუმ 5 ცალიდან.",
         termsOrderRule2: "შეკვეთის გასაფორმებლად აუცილებელია საიტზე რეგისტრაცია და მოთხოვნილი ინფორმაციის შევსება.",
         termsOrderRule3: "რეგისტრაციის დასრულების შემდეგ მომხმარებელს ეძლევა შესაძლებლობა ისარგებლოს პროდუქციის ონლაინ შეძენისა და უფასო მიტანის სერვისით.",
         termsOrderRule4: "შეკვეთა განხორციელებულად ითვლება შეკვეთის გაფორმების შემდგომ GL Trade-ის წარმომადგენლის მიერ თქვენს მიერ მითითებულ ელექტრონულ ფოსტაზე ან/და ტელეფონის ნომერზე დაკავშირებისა და დადასტურების შემდგომ.",
@@ -271,7 +271,7 @@ const translations = {
         termsMainTitle: "📜 Terms of Service",
         termsIntro: "Our company offers legal entities and individuals online purchase of office supplies and free delivery service throughout Tbilisi.",
         termsOrderTitle: "1. Placing an Order",
-        termsOrderRule1: "The minimum total order value is 50 GEL. If your order includes printing paper, the paper must total at least 200 GEL — in that case the minimum no longer applies to other products and you can add any product, even a single item.",
+        termsOrderRule1: "The minimum total order value is 50 GEL. If your order includes printing paper, the paper must total at least 200 GEL — in that case the minimum no longer applies to other products and you can add any product, even a single item. If your other products reach 50 GEL, printing paper can be ordered from 5 pcs.",
         termsOrderRule2: "To place an order, it is necessary to register on the website and fill in the required information.",
         termsOrderRule3: "After completing registration, the user gets access to online purchases and free delivery services.",
         termsOrderRule4: "The order is considered to be placed after the order is placed and a GL Trade representative contacts you at the email address and/or phone number you provided and confirms it.",
@@ -423,7 +423,7 @@ const translations = {
         termsMainTitle: "📜 Условия обслуживания",
         termsIntro: "Наша компания предлагает юридическим и физическим лицам онлайн-покупку офисных товаров и бесплатную доставку по всему Тбилиси.",
         termsOrderTitle: "1. Оформление заказа",
-        termsOrderRule1: "Минимальная общая сумма заказа составляет 50 лари. Если в заказе есть бумага для печати, её стоимость должна быть не менее 200 лари — в этом случае минимум на остальные товары не действует и можно добавить любой товар, даже одну штуку.",
+        termsOrderRule1: "Минимальная общая сумма заказа составляет 50 лари. Если в заказе есть бумага для печати, её стоимость должна быть не менее 200 лари — в этом случае минимум на остальные товары не действует и можно добавить любой товар, даже одну штуку. Если стоимость остальных товаров достигает 50 лари, бумагу для печати можно заказать от 5 шт.",
         termsOrderRule2: "Для оформления заказа необходимо зарегистрироваться на сайте и заполнить требуемую информацию.",
         termsOrderRule3: "После завершения регистрации пользователь получает возможность пользоваться онлайн-покупками и бесплатной доставкой.",
         termsOrderRule5: "Номера счетов: IBANK-GE03BG0000000613125631 , TBC-GE69TB7874536020100009",termsOrderRule4: "Заказ считается размещенным после его оформления и подтверждения представителем GL Trade по указанному вами адресу электронной почты и/или номеру телефона",
@@ -837,6 +837,13 @@ function hasOptions(prod) {
 const PRINT_PAPER_SUB = 'print_paper';
 const PAPER_MIN = 200;
 const OTHER_MIN = 50;
+// სხვა პროდუქცია >= 50 ₾ → საბეჭდ ქაღალდზე 200 ₾-ის ნაცვლად მოქმედებს მინიმუმ 5 ცალი
+const PAPER_MIN_QTY = 5;
+// „შეზღუდული რაოდენობით“ წარწერა — პროდუქტების ID-ები (2 = საბეჭდი ქაღალდი A4 Ballet)
+const LIMITED_STOCK_IDS = [2];
+function isLimitedStock(prod) {
+    return prod.inStock !== false && LIMITED_STOCK_IDS.includes(Number(prod.id));
+}
 function isPaperItem(item) {
     if (!item) return false;
     const prod = item.id != null ? findProduct(item.id) : null;
@@ -844,10 +851,12 @@ function isPaperItem(item) {
     return sub === PRINT_PAPER_SUB;
 }
 // წესი:
-//  • კალათაში თუ საბეჭდი ქაღალდია — მისი ჯამი აუცილებლად >= 200 ₾ (მაშინ სხვა პროდუქცია — ნებისმიერი თანხით)
+//  • კალათაში თუ საბეჭდი ქაღალდია — მისი ჯამი >= 200 ₾ (მაშინ სხვა პროდუქცია — ნებისმიერი თანხით)
+//    ან სხვა პროდუქცია >= 50 ₾ და საბეჭდი ქაღალდი — ჯამში მინიმუმ 5 ცალი
 //  • საბეჭდი ქაღალდი თუ არ არის — შეკვეთა >= 50 ₾
-function minOrderOk(paper, other) {
-    return paper > 0 ? paper >= PAPER_MIN : other >= OTHER_MIN;
+function minOrderOk(paper, other, paperQty) {
+    if (!(paper > 0)) return other >= OTHER_MIN;
+    return paper >= PAPER_MIN || (other >= OTHER_MIN && paperQty >= PAPER_MIN_QTY);
 }
 
 // ---------- შეტყობინება (Toast) ----------
@@ -2164,6 +2173,7 @@ function productCardHTML(prod) {
     <article class="product-card${available ? '' : ' out-of-stock-card'}" id="card-${prod.id}">
         <div class="p-img">
             ${available ? '' : `<span class="p-badge">${escapeHtml(t('outOfStock'))}</span>`}
+            ${isLimitedStock(prod) ? `<span class="p-badge limited">${escapeHtml(t('limitedStock'))}</span>` : ''}
             ${isPromoProduct(prod) ? `<span class="sale-badge">-${prod.promo}%</span>` : ''}
             <a class="p-img-link" href="${productPath(prod.id)}" onclick="return go(event, '${productPath(prod.id)}')" tabindex="-1" aria-hidden="true"><img id="card-img-${prod.id}" src="${escapeHtml(imgs[idx])}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="imgFallback(this)"></a>
             ${imgs.length > 1 ? `
@@ -2572,6 +2582,7 @@ function productDetailsHTML(prod, presetQty, headingTag) {
                 <div class="m-price-row"><div class="m-price" id="modal-price-${prod.id}" data-price="${Number(prod.price) || 0}">${money(prod.price)} ₾</div>${isPromoProduct(prod) ? `<s class="old-price" id="modal-old-${prod.id}">${money(prod.oldPrice)} ₾</s><span class="sale-badge inline">-${prod.promo}%</span>` : ''}</div>
                 <div class="m-meta">
                     <span class="chip-s ${available ? 'in' : 'out'}">${icon(available ? 'check' : 'x')}${escapeHtml(available ? t('inStock') : t('outOfStock'))}</span>
+                    ${isLimitedStock(prod) ? `<span class="chip-s limited">${escapeHtml(t('limitedStock'))}</span>` : ''}
                     <span class="chip-s">${escapeHtml(t('barcodeLabel'))} ${escapeHtml(prod.barcode || '—')}</span>
                 </div>
                 <p class="m-desc">${escapeHtml(descText)}</p>
@@ -2680,12 +2691,15 @@ function addToCartFromModal(productId) {
 }
 
 function cartTotals() {
-    let paper = 0, other = 0;
+    let paper = 0, other = 0, paperQty = 0;
     cart.forEach(item => {
-        const sum = (Number(item.price) || 0) * (Number(item.quantity) || 1);
-        if (isPaperItem(item)) paper += sum; else other += sum;
+        const qty = Number(item.quantity) || 1;
+        const sum = (Number(item.price) || 0) * qty;
+        if (isPaperItem(item)) { paper += sum; paperQty += qty; } else other += sum;
     });
-    return { paper, other, total: paper + other };
+    paper = Math.round(paper * 100) / 100;
+    other = Math.round(other * 100) / 100;
+    return { paper, other, paperQty, total: paper + other };
 }
 
 function updateCart() {
@@ -2738,26 +2752,29 @@ function updateCart() {
     setText('cart-subtotal', money(total));
     setText('cart-total-price', money(total));
 
-    const { paper } = cartTotals();
-    const ok = minOrderOk(paper, other);
+    const { paper, paperQty } = cartTotals();
+    const ok = minOrderOk(paper, other, paperQty);
     const hasPaper = paper > 0;
-    const pct = hasPaper ? paper / PAPER_MIN : other / OTHER_MIN;
+    // სხვა პროდუქცია 50 ₾-ს აღწევს — ქაღალდზე მოქმედებს ცალობითი მინიმუმი
+    const byQty = hasPaper && paper < PAPER_MIN && other >= OTHER_MIN;
+    const pct = byQty ? paperQty / PAPER_MIN_QTY : hasPaper ? paper / PAPER_MIN : other / OTHER_MIN;
     const bar = document.getElementById('min-bar');
     if (bar) {
         bar.style.width = Math.min(100, pct * 100) + '%';
         bar.style.background = ok ? 'var(--ok)' : 'var(--accent)';
     }
     const head = document.getElementById('min-head-text');
-    if (head) head.textContent = hasPaper ? t('minOrderPaper') : t('minOrder');
+    if (head) head.textContent = byQty ? t('minOrderPaperQty') : hasPaper ? t('minOrderPaper') : t('minOrder');
     const lbl = document.getElementById('min-label');
     if (lbl) {
         lbl.style.color = ok ? 'var(--ok)' : 'var(--accent)';
         if (ok) lbl.textContent = t('minDone');
+        else if (byQty) lbl.textContent = `${t('minLeft')} ${PAPER_MIN_QTY - paperQty} ${t('pcs')}`;
         else if (hasPaper) lbl.textContent = `${t('minLeft')} ${money(PAPER_MIN - paper)} ₾`;
         else lbl.textContent = `${t('minLeft')} ${money(OTHER_MIN - other)} ₾`;
     }
     const note = document.getElementById('min-note');
-    if (note) note.textContent = !hasPaper ? t('paperRuleHint') : (paper >= PAPER_MIN ? t('paperUnlocked') : t('paperNeeded'));
+    if (note) note.textContent = !hasPaper ? t('paperRuleHint') : byQty ? t(ok ? 'paperQtyDone' : 'paperQtyNeeded') : (ok ? t('paperUnlocked') : t('paperNeeded'));
 }
 
 // ---------- მყიდველი: ფიზიკური ან იურიდიული პირი ----------
@@ -3217,9 +3234,10 @@ async function checkout() {
     const buyer = validateBuyer();
     if (!buyer) return;
 
-    const { paper, other } = cartTotals();
-    if (!minOrderOk(paper, other)) {
-        if (paper > 0) alert(`${t('paperOnlyMin')}\n${t('yourPaperTotal')}: ${money(paper)} ₾`);
+    const { paper, other, paperQty } = cartTotals();
+    if (!minOrderOk(paper, other, paperQty)) {
+        if (paper > 0 && other >= OTHER_MIN) alert(t('paperQtyNeeded'));
+        else if (paper > 0) alert(`${t('paperOnlyMin')}\n${t('yourPaperTotal')}: ${money(paper)} ₾`);
         else alert(`${t('minOrderAlert')}\n${t('yourTotal')}: ${money(other)} ₾`);
         return;
     }
@@ -3389,7 +3407,7 @@ function repeatOrder(orderId) {
             how1t: 'აირჩიეთ პროდუქცია', how1d: 'იპოვეთ საჭირო ნივთი და დააჭირეთ კალათის ღილაკს.',
             how2t: 'გააფორმეთ შეკვეთა', how2d: 'შედით Google-ით, მიუთითეთ ტელეფონი და მისამართი.',
             how3t: 'გადაიხადეთ და მიიღეთ', how3d: 'გადარიცხეთ თანხა ბანკით — ჩვენ მოგიტანთ უფასოდ.',
-            minOrderNote: 'მინიმალური შეკვეთა — 50 ₾. საბეჭდი ქაღალდის შეკვეთისას მისი ჯამი უნდა იყოს მინიმუმ 200 ₾ — ამ შემთხვევაში სხვა პროდუქცია ნებისმიერი თანხით.',
+            minOrderNote: 'მინიმალური შეკვეთა — 50 ₾. საბეჭდი ქაღალდის შეკვეთისას მისი ჯამი უნდა იყოს მინიმუმ 200 ₾ — ამ შემთხვევაში სხვა პროდუქცია ნებისმიერი თანხით. თუ სხვა პროდუქცია 50 ₾-ს აღწევს, საბეჭდი ქაღალდი — მინიმუმ 5 ცალი.',
             brandsTitle: 'ბრენდები', aboutCardText: 'გაიცანით GLTrade', termsCardText: 'მიწოდება, გადახდა, გარანტია',
             contactTitle: 'კონტაქტი', lblAddress: 'მისამართი', lblPhone: 'ტელეფონი', lblEmail: 'ელ-ფოსტა', lblHours: 'სამუშაო საათები', lblName: 'სახელი',
             addressText: 'ქ. თბილისი, ვ. გულისაშვილის 18ბ', hoursText: 'ორშ – პარ: 09:00 – 18:00',
@@ -3397,16 +3415,16 @@ function repeatOrder(orderId) {
             navTitle: 'ნავიგაცია', companyTitle: 'კომპანია', bankTitle: 'საბანკო რეკვიზიტები',
             shown: 'ნაჩვენებია', sortLabel: 'დალაგება', sortPopular: 'პოპულარობით', sortPriceAsc: 'ფასი: იაფიდან', sortPriceDesc: 'ფასი: ძვირიდან', sortName: 'სახელით',
             loadMore: 'მეტის ჩვენება', noProducts: 'პროდუქტი ვერ მოიძებნა.', searchResults: 'ძებნის შედეგები',
-            inStock: 'მარაგშია', outOfStock: 'არ არის მარაგში', addToCart: 'კალათაში დამატება', addedToCart: 'დაემატა კალათაში',
+            inStock: 'მარაგშია', limitedStock: 'შეზღუდული რაოდენობით', minOrderPaperQty: 'საბეჭდი ქაღალდი — მინ. 5 ცალი', paperQtyNeeded: 'სხვა პროდუქცია 50 ₾-ს აღწევს — საბეჭდი ქაღალდის შეკვეთა შეგიძლიათ მინიმუმ 5 ცალიდან.', paperQtyDone: 'სხვა პროდუქცია 50 ₾-ს აღწევს — საბეჭდი ქაღალდის შეკვეთა შეგიძლიათ მინიმუმ 5 ცალიდან.', outOfStock: 'არ არის მარაგში', addToCart: 'კალათაში დამატება', addedToCart: 'დაემატა კალათაში',
             outOfStockMsg: 'სამწუხაროდ, ეს პროდუქტი დროებით მარაგში არ არის.', pcs: 'ცალი', defaultDesc: 'მაღალი ხარისხის საოფისე / საკანცელარიო პროდუქცია.',
             lblBrand: 'ფირმა', lblSize: 'ზომა', lblColor: 'ფერი', barcodeLabel: 'შტრიხკოდი:',
             browseProducts: 'პროდუქციის ნახვა', orderTitle: 'შეკვეთა', subtotal: 'პროდუქცია', deliveryWord: 'მიწოდება', free: 'უფასო',
             totalPay: 'სულ გადასახდელი', minOrder: 'მინიმალური შეკვეთა 50 ₾', minDone: 'შესრულებულია', minLeft: 'აკლია',
-            paperExcluded: 'საბეჭდი ქაღალდის ღირებულება არ ითვლება', minOrderPaper: 'საბეჭდი ქაღალდი — მინ. 200 ₾', paperRuleHint: 'საბეჭდი ქაღალდის შეკვეთისას მისი ჯამი უნდა იყოს მინიმუმ 200 ₾.', paperNeeded: 'კალათაში საბეჭდი ქაღალდია — მისი ჯამი უნდა იყოს მინიმუმ 200 ₾. ამის შემდეგ სხვა პროდუქცია შეგიძლიათ დაამატოთ ნებისმიერი თანხით.', paperUnlocked: 'საბეჭდი ქაღალდი 200 ₾-ს აღწევს — სხვა პროდუქცია შეგიძლიათ დაამატოთ ნებისმიერი თანხით.', checkoutBtn: 'შეკვეთის გაფორმება', processing: 'მუშავდება…',
+            paperExcluded: 'საბეჭდი ქაღალდის ღირებულება არ ითვლება', minOrderPaper: 'საბეჭდი ქაღალდი — მინ. 200 ₾', paperRuleHint: 'საბეჭდი ქაღალდის შეკვეთისას მისი ჯამი უნდა იყოს მინიმუმ 200 ₾, ხოლო თუ სხვა პროდუქცია 50 ₾-ს აღწევს — მინიმუმ 5 ცალი.', paperNeeded: 'კალათაში საბეჭდი ქაღალდია — მისი ჯამი უნდა იყოს მინიმუმ 200 ₾. ამის შემდეგ სხვა პროდუქცია შეგიძლიათ დაამატოთ ნებისმიერი თანხით. თუ სხვა პროდუქცია 50 ₾-ს მიაღწევს, საბეჭდი ქაღალდი საკმარისია მინიმუმ 5 ცალი.', paperUnlocked: 'საბეჭდი ქაღალდი 200 ₾-ს აღწევს — სხვა პროდუქცია შეგიძლიათ დაამატოთ ნებისმიერი თანხით.', checkoutBtn: 'შეკვეთის გაფორმება', processing: 'მუშავდება…',
             payTitle: 'გადახდა საბანკო გადარიცხვით', copy: 'კოპირება', copied: 'დაკოპირდა', remove: 'წაშლა',
             deliveryInfo: 'მიწოდების მონაცემები', notLoggedCart: 'შეკვეთის გასაფორმებლად შედით ანგარიშზე — ეს რამდენიმე წამს წაიღებს.', change: 'შეცვლა',
             qDelivery: 'უფასო მიწოდება თბილისში', qDeliverySub: 'თბილისში მიწოდება 1 დღეში, რეგიონებში შეთანხმების მიხედვით.', qPay: 'უნაღდო გადახდა', qPaySub: 'BOG ან TBC ანგარიშზე',
-            qMin: 'მინ. შეკვეთა 50 ₾', qMinSub: 'საბეჭდი ქაღალდი — მინ. 200 ₾', qWarranty: '2 წლიანი გარანტია', qWarrantySub: 'კანონისმიერი',
+            qMin: 'მინ. შეკვეთა 50 ₾', qMinSub: 'საბეჭდი ქაღალდი — მინ. 200 ₾ ან 50 ₾-ის სხვა პროდუქციასთან 5 ცალი', qWarranty: '2 წლიანი გარანტია', qWarrantySub: 'კანონისმიერი',
             termsWarrantyTitle: '4. საგარანტიო პირობები',
             authHead1: 'შეუკვეთეთ მარტივად', authHead2: 'და სწრაფად', authB1: 'უფასო მიწოდება თბილისის მასშტაბით',
             authB2: 'შეკვეთების ისტორია და გამეორება ერთი დაჭერით', authB3: 'ტელეფონი და მისამართი ერთხელ — შემდეგ ავტომატურად',
@@ -3421,7 +3439,7 @@ function repeatOrder(orderId) {
             regDone: 'რეგისტრაცია დასრულდა! კეთილი იყოს თქვენი მობრძანება,', loggedOut: 'წარმატებით გამოხვედით სისტემიდან.',
             googleFail: 'Google-ით ავტორიზაცია ვერ მოხერხდა.', fillPhoneAddress: 'გთხოვთ მიუთითოთ ტელეფონის ნომერი და მისამართი.',
             loginToOrder: 'შეკვეთის გასაფორმებლად გთხოვთ შეხვიდეთ ანგარიშზე.',
-            paperOnlyMin: 'კალათაში საბეჭდი ქაღალდია — მისი ჯამი უნდა იყოს არანაკლებ 200 ₾.', yourPaperTotal: 'თქვენი ქაღალდის ჯამი',
+            paperOnlyMin: 'კალათაში საბეჭდი ქაღალდია — მისი ჯამი უნდა იყოს არანაკლებ 200 ₾, ან სხვა პროდუქცია — მინიმუმ 50 ₾ და საბეჭდი ქაღალდი — მინიმუმ 5 ცალი.', yourPaperTotal: 'თქვენი ქაღალდის ჯამი',
             minOrderAlert: 'შეკვეთის მინიმალური ღირებულებაა 50 ₾.', yourTotal: 'თქვენი ჯამი',
             orderSuccess: 'შეკვეთა წარმატებით გაფორმდა! შეკვეთის კოდი:', orderSuccessNote: 'GLTrade-ის წარმომადგენელი მალე დაგიკავშირდებათ დასადასტურებლად. გადახდისას დანიშნულებაში მიუთითეთ შეკვეთის კოდი.',
             orderError: 'შეკვეთის გაგზავნისას დაფიქსირდა შეცდომა. გთხოვთ სცადოთ თავიდან.', serverError: 'სერვერთან კავშირი ვერ დამყარდა. შეამოწმეთ ინტერნეტი და სცადეთ თავიდან.',
@@ -3441,7 +3459,7 @@ function repeatOrder(orderId) {
             how1t: 'Choose products', how1d: 'Find what you need and tap the cart button.',
             how2t: 'Place the order', how2d: 'Sign in with Google, add your phone and address.',
             how3t: 'Pay and receive', how3d: 'Pay by bank transfer — we deliver for free.',
-            minOrderNote: 'Minimum order — 50 ₾. If you order printing paper, it must total at least 200 ₾ — then other products can be added in any amount.',
+            minOrderNote: 'Minimum order — 50 ₾. If you order printing paper, it must total at least 200 ₾ — then other products can be added in any amount. If your other products reach 50 ₾, printing paper can be ordered from 5 pcs.',
             brandsTitle: 'Brands', aboutCardText: 'Get to know GLTrade', termsCardText: 'Delivery, payment, warranty',
             contactTitle: 'Contact', lblAddress: 'Address', lblPhone: 'Phone', lblEmail: 'Email', lblHours: 'Working hours', lblName: 'Name',
             addressText: 'Tbilisi, V. Gulisashvili St. 18b', hoursText: 'Mon – Fri: 09:00 – 18:00',
@@ -3449,16 +3467,16 @@ function repeatOrder(orderId) {
             navTitle: 'Navigation', companyTitle: 'Company', bankTitle: 'Bank details',
             shown: 'Showing', sortLabel: 'Sort', sortPopular: 'Popular', sortPriceAsc: 'Price: low to high', sortPriceDesc: 'Price: high to low', sortName: 'Name',
             loadMore: 'Show more', noProducts: 'No products found.', searchResults: 'Search results',
-            inStock: 'In stock', outOfStock: 'Out of stock', addToCart: 'Add to cart', addedToCart: 'added to cart',
+            inStock: 'In stock', limitedStock: 'Limited quantity', minOrderPaperQty: 'Printing paper — min. 5 pcs', paperQtyNeeded: 'Your other products have reached 50 ₾ — printing paper can be ordered from 5 pcs.', paperQtyDone: 'Your other products have reached 50 ₾ — printing paper can be ordered from 5 pcs.', outOfStock: 'Out of stock', addToCart: 'Add to cart', addedToCart: 'added to cart',
             outOfStockMsg: 'Unfortunately, this product is temporarily out of stock.', pcs: 'pcs', defaultDesc: 'High-quality office / stationery product.',
             lblBrand: 'Brand', lblSize: 'Size', lblColor: 'Color', barcodeLabel: 'Barcode:',
             browseProducts: 'Browse products', orderTitle: 'Order', subtotal: 'Products', deliveryWord: 'Delivery', free: 'Free',
             totalPay: 'Total to pay', minOrder: 'Minimum order 50 ₾', minDone: 'Reached', minLeft: 'Left',
-            paperExcluded: 'Printing paper is not counted', minOrderPaper: 'Printing paper — min. 200 ₾', paperRuleHint: 'If you order printing paper, it must total at least 200 ₾.', paperNeeded: 'Your cart contains printing paper — it must total at least 200 ₾. After that, other products can be added in any amount.', paperUnlocked: 'Printing paper has reached 200 ₾ — other products can be added in any amount.', checkoutBtn: 'Place order', processing: 'Processing…',
+            paperExcluded: 'Printing paper is not counted', minOrderPaper: 'Printing paper — min. 200 ₾', paperRuleHint: 'If you order printing paper, it must total at least 200 ₾, or at least 5 pcs if your other products reach 50 ₾.', paperNeeded: 'Your cart contains printing paper — it must total at least 200 ₾. After that, other products can be added in any amount. If your other products reach 50 ₾, 5 pcs of paper are enough.', paperUnlocked: 'Printing paper has reached 200 ₾ — other products can be added in any amount.', checkoutBtn: 'Place order', processing: 'Processing…',
             payTitle: 'Payment by bank transfer', copy: 'Copy', copied: 'Copied', remove: 'Remove',
             deliveryInfo: 'Delivery details', notLoggedCart: 'Sign in to place the order — it only takes a few seconds.', change: 'Change',
             qDelivery: 'Free delivery in Tbilisi', qDeliverySub: 'Tbilisi delivery in 1 day, regions by agreement.', qPay: 'Cashless payment', qPaySub: 'To a BOG or TBC account',
-            qMin: 'Min. order 50 ₾', qMinSub: 'Printing paper — min. 200 ₾', qWarranty: '2-year warranty', qWarrantySub: 'Statutory',
+            qMin: 'Min. order 50 ₾', qMinSub: 'Printing paper — min. 200 ₾, or 5 pcs with 50 ₾ of other products', qWarranty: '2-year warranty', qWarrantySub: 'Statutory',
             termsWarrantyTitle: '4. Warranty terms', termsTitle: 'Terms of Service',
             authHead1: 'Order easily', authHead2: 'and quickly', authB1: 'Free delivery across Tbilisi',
             authB2: 'Order history and one-click reorder', authB3: 'Phone and address once — then automatically',
@@ -3473,7 +3491,7 @@ function repeatOrder(orderId) {
             regDone: 'Registration complete! Welcome,', loggedOut: 'You have signed out.',
             googleFail: 'Google sign-in failed.', fillPhoneAddress: 'Please provide your phone number and address.',
             loginToOrder: 'Please sign in to place an order.',
-            paperOnlyMin: 'Your cart contains printing paper — it must total at least 200 ₾.', yourPaperTotal: 'Your paper total',
+            paperOnlyMin: 'Your cart contains printing paper — it must total at least 200 ₾, or add at least 50 ₾ of other products and at least 5 pcs of paper.', yourPaperTotal: 'Your paper total',
             minOrderAlert: 'The minimum order value is 50 ₾.', yourTotal: 'Your total',
             orderSuccess: 'Your order has been placed! Order code:', orderSuccessNote: 'A GLTrade representative will contact you soon to confirm. Please include the order code in the payment description.',
             orderError: 'There was an error sending the order. Please try again.', serverError: 'Could not connect to the server. Check your internet connection and try again.',
@@ -3493,7 +3511,7 @@ function repeatOrder(orderId) {
             how1t: 'Выберите товары', how1d: 'Найдите нужное и нажмите кнопку корзины.',
             how2t: 'Оформите заказ', how2d: 'Войдите через Google, укажите телефон и адрес.',
             how3t: 'Оплатите и получите', how3d: 'Оплатите банковским переводом — доставим бесплатно.',
-            minOrderNote: 'Минимальный заказ — 50 ₾. При заказе бумаги для печати её сумма должна быть не менее 200 ₾ — тогда остальные товары на любую сумму.',
+            minOrderNote: 'Минимальный заказ — 50 ₾. При заказе бумаги для печати её сумма должна быть не менее 200 ₾ — тогда остальные товары на любую сумму. Если остальные товары достигают 50 ₾, бумагу можно заказать от 5 шт.',
             brandsTitle: 'Бренды', aboutCardText: 'Познакомьтесь с GLTrade', termsCardText: 'Доставка, оплата, гарантия',
             contactTitle: 'Контакты', lblAddress: 'Адрес', lblPhone: 'Телефон', lblEmail: 'Эл. почта', lblHours: 'Часы работы', lblName: 'Имя',
             addressText: 'г. Тбилиси, ул. В. Гулисашвили 18б', hoursText: 'Пн – Пт: 09:00 – 18:00',
@@ -3501,16 +3519,16 @@ function repeatOrder(orderId) {
             navTitle: 'Навигация', companyTitle: 'Компания', bankTitle: 'Банковские реквизиты',
             shown: 'Показано', sortLabel: 'Сортировка', sortPopular: 'По популярности', sortPriceAsc: 'Цена: по возрастанию', sortPriceDesc: 'Цена: по убыванию', sortName: 'По названию',
             loadMore: 'Показать ещё', noProducts: 'Товары не найдены.', searchResults: 'Результаты поиска',
-            inStock: 'В наличии', outOfStock: 'Нет в наличии', addToCart: 'В корзину', addedToCart: 'добавлен в корзину',
+            inStock: 'В наличии', limitedStock: 'Ограниченное количество', minOrderPaperQty: 'Бумага для печати — мин. 5 шт.', paperQtyNeeded: 'Остальные товары достигли 50 ₾ — бумагу для печати можно заказать от 5 шт.', paperQtyDone: 'Остальные товары достигли 50 ₾ — бумагу для печати можно заказать от 5 шт.', outOfStock: 'Нет в наличии', addToCart: 'В корзину', addedToCart: 'добавлен в корзину',
             outOfStockMsg: 'К сожалению, этого товара временно нет в наличии.', pcs: 'шт.', defaultDesc: 'Качественная офисная / канцелярская продукция.',
             lblBrand: 'Бренд', lblSize: 'Размер', lblColor: 'Цвет', barcodeLabel: 'Штрихкод:',
             browseProducts: 'Смотреть товары', orderTitle: 'Заказ', subtotal: 'Товары', deliveryWord: 'Доставка', free: 'Бесплатно',
             totalPay: 'Итого к оплате', minOrder: 'Минимальный заказ 50 ₾', minDone: 'Выполнено', minLeft: 'Осталось',
-            paperExcluded: 'Бумага для печати не учитывается', minOrderPaper: 'Бумага для печати — мин. 200 ₾', paperRuleHint: 'При заказе бумаги для печати её сумма должна быть не менее 200 ₾.', paperNeeded: 'В корзине есть бумага для печати — её сумма должна быть не менее 200 ₾. После этого остальные товары можно добавить на любую сумму.', paperUnlocked: 'Бумага для печати достигла 200 ₾ — остальные товары можно добавить на любую сумму.', checkoutBtn: 'Оформить заказ', processing: 'Обработка…',
+            paperExcluded: 'Бумага для печати не учитывается', minOrderPaper: 'Бумага для печати — мин. 200 ₾', paperRuleHint: 'При заказе бумаги для печати её сумма должна быть не менее 200 ₾, а если остальные товары достигают 50 ₾ — не менее 5 шт.', paperNeeded: 'В корзине есть бумага для печати — её сумма должна быть не менее 200 ₾. После этого остальные товары можно добавить на любую сумму. Если остальные товары достигнут 50 ₾, достаточно 5 шт. бумаги.', paperUnlocked: 'Бумага для печати достигла 200 ₾ — остальные товары можно добавить на любую сумму.', checkoutBtn: 'Оформить заказ', processing: 'Обработка…',
             payTitle: 'Оплата банковским переводом', copy: 'Копировать', copied: 'Скопировано', remove: 'Удалить',
             deliveryInfo: 'Данные доставки', notLoggedCart: 'Войдите, чтобы оформить заказ — это займёт несколько секунд.', change: 'Изменить',
             qDelivery: 'Бесплатная доставка по Тбилиси', qDeliverySub: 'По Тбилиси за 1 день, в регионы по договорённости.', qPay: 'Безналичная оплата', qPaySub: 'На счёт BOG или TBC',
-            qMin: 'Мин. заказ 50 ₾', qMinSub: 'Бумага для печати — мин. 200 ₾', qWarranty: 'Гарантия 2 года', qWarrantySub: 'По закону',
+            qMin: 'Мин. заказ 50 ₾', qMinSub: 'Бумага для печати — мин. 200 ₾ или 5 шт. при 50 ₾ других товаров', qWarranty: 'Гарантия 2 года', qWarrantySub: 'По закону',
             termsWarrantyTitle: '4. Гарантийные условия', termsDeliveryTitle: '2. Условия доставки',
             authHead1: 'Заказывайте просто', authHead2: 'и быстро', authB1: 'Бесплатная доставка по всему Тбилиси',
             authB2: 'История заказов и повтор в один клик', authB3: 'Телефон и адрес один раз — дальше автоматически',
@@ -3525,7 +3543,7 @@ function repeatOrder(orderId) {
             regDone: 'Регистрация завершена! Добро пожаловать,', loggedOut: 'Вы вышли из системы.',
             googleFail: 'Не удалось войти через Google.', fillPhoneAddress: 'Пожалуйста, укажите номер телефона и адрес.',
             loginToOrder: 'Пожалуйста, войдите, чтобы оформить заказ.',
-            paperOnlyMin: 'В корзине есть бумага для печати — её сумма должна быть не менее 200 ₾.', yourPaperTotal: 'Сумма бумаги',
+            paperOnlyMin: 'В корзине есть бумага для печати — её сумма должна быть не менее 200 ₾, либо остальные товары — от 50 ₾ и бумага — от 5 шт.', yourPaperTotal: 'Сумма бумаги',
             minOrderAlert: 'Минимальная сумма заказа — 50 ₾.', yourTotal: 'Ваша сумма',
             orderSuccess: 'Заказ успешно оформлен! Код заказа:', orderSuccessNote: 'Представитель GLTrade скоро свяжется с вами для подтверждения. При оплате укажите код заказа в назначении платежа.',
             orderError: 'Ошибка при отправке заказа. Попробуйте ещё раз.', serverError: 'Не удалось связаться с сервером. Проверьте интернет и попробуйте снова.',
