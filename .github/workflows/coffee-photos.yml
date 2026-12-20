@@ -1,0 +1,30 @@
+# ყავის აპარატების დამატებითი ფოტოები (ხელით გაშვება)
+name: Coffee photos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: coffee-photos
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: ფოტოების ჩამოტვირთვა
+        run: python import/coffee_photos.py
+      - name: შენახვა
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images import/coffee_photo_result.json
+          if git diff --cached --quiet; then echo "ცვლილება არ არის"; exit 0; fi
+          git commit -m "ყავის აპარატების ფოტოები ($(git diff --cached --name-only -- images | wc -l) ფაილი)"
+          git pull --rebase origin main
+          git push origin HEAD:main
