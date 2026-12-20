@@ -18,12 +18,12 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow
       - name: ფოტოების ჩამოტვირთვა
-        run: python import/coffee_photos.py
+        run: python import/coffee_photos2.py
       - name: შენახვა
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images import/coffee_photo_result.json
+          git add images import/coffee_photo_result2.json
           if git diff --cached --quiet; then echo "ცვლილება არ არის"; exit 0; fi
           git commit -m "ყავის აპარატების ფოტოები ($(git diff --cached --name-only -- images | wc -l) ფაილი)"
           git pull --rebase origin main
