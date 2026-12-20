@@ -2588,6 +2588,7 @@ function productDetailsHTML(prod, presetQty, headingTag) {
                     <span class="chip-s">${escapeHtml(t('barcodeLabel'))} ${escapeHtml(prod.barcode || '—')}</span>
                 </div>
                 <p class="m-desc">${escapeHtml(descText)}</p>
+                ${typeof productKeySpecsHTML === 'function' ? productKeySpecsHTML(prod) : ''}
                 ${brandHTML}${sizeHTML}${colorHTML}
                 <div class="m-buy">
                     <div class="qty">

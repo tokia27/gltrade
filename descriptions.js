@@ -99,6 +99,8 @@ const DESC_BRAND_ALIAS = { 'გურიელი': 'Gurieli', 'Deco': 'TP-Link'
 function descNum(s) { return String(s).replace(',', '.'); }
 // ერთეულების და რამდენიმე სიტყვის თარგმანი (en / ru)
 const DESC_UNITS = [
+    [/კმ\/სთ/g, 'km/h', 'км/ч'], [/(\d)\s*ბარი/g, '$1 bar', '$1 бар'], [/დაახლ\. ?/g, 'approx. ', 'прибл. '], [/\(მუდმივი\)/g, '(constant)', '(постоянное)'],
+    [/\((\d+) ფინჯნამდე\)/g, '(up to $1 cups)', '(до $1 чашек)'], [/(\d[^ ]*) -?მდე/g, 'up to $1', 'до $1'], [/-მდე/g, ' max', ' макс.'],
     [/გ\/მ²/g, 'g/m²', 'г/м²'], [/(\d)\s*მლ(?![ა-ჰ])/g, '$1 ml', '$1 мл'], [/(\d)\s*ლ(?![ა-ჰ])/g, '$1 L', '$1 л'],
     [/(\d)\s*სმ(?![ა-ჰ])/g, '$1 cm', '$1 см'], [/(\d)\s*მმ(?![ა-ჰ])/g, '$1 mm', '$1 мм'], [/(\d)\s*კგ(?![ა-ჰ])/g, '$1 kg', '$1 кг'],
     [/(\d)\s*გ(?![ა-ჰ])/g, '$1 g', '$1 г'], [/(\d)\s*მ(?![ა-ჰ])/g, '$1 m', '$1 м'], [/(\d+) პორტი/g, '$1 ports', '$1 портов'],
@@ -259,6 +261,21 @@ function productDescType(prod) {
     return types[sub] || types['cat:' + productCategory(prod)] || null;
 }
 
+// ზუსტი ტექნიკური მონაცემები (specs.js) — [[label, value]] მიმდინარე ენაზე
+function productTechSpecs(prod) {
+    const list = (typeof PRODUCT_SPECS !== 'undefined' && PRODUCT_SPECS[prod.id]) || prod.specs || null;
+    if (!Array.isArray(list)) return [];
+    return list.map(([k, v]) => [descTr((typeof SPEC_LABELS !== 'undefined' && SPEC_LABELS[k]) || DESC_LABELS[k] || [k, k, k]), Array.isArray(v) ? descTr(v) : descUnits(String(v))]);
+}
+// მთავარი მახასიათებლები ფასის ქვემოთ (extra.ge-ს „მოკლე აღწერის“ მსგავსად)
+function productKeySpecsHTML(prod) {
+    const tech = productTechSpecs(prod);
+    if (!tech.length) return '';
+    const typeLabel = descTr(SPEC_LABELS.type);
+    const top = tech.filter(r => r[0] !== typeLabel).slice(0, 5);
+    return `<ul class="pd-keyspecs">${top.map(r => `<li><span>${escapeHtml(r[0])}:</span> ${escapeHtml(r[1])}</li>`).join('')}</ul>`;
+}
+
 // აბრუნებს { lead, rows: [[label, value]] } მიმდინარე ენაზე
 function productDetails(prod) {
     const type = productDescType(prod) || {};
@@ -275,12 +292,17 @@ function productDetails(prod) {
     if (!lead || isMeta || lead.length < 60 || name.indexOf(lead) === 0 || (currentLang !== 'ka' && /[ა-ჰ]/.test(lead))) lead = typeLead || (isMeta ? '' : lead);
     else if (typeLead && lead.length < 120 && !/\n/.test(lead)) lead = lead.replace(/[.\s]*$/, '.') + ' ' + typeLead;
     const rows = [];
-    for (const [k, v] of productSpecs(prod)) rows.push([descTr(DESC_LABELS[k]), Array.isArray(v) ? descTr(v) : descUnits(String(v))]);
+    const tech = productTechSpecs(prod);
+    for (const [k, v] of productSpecs(prod)) {
+        if (tech.length && !/^(brand|color|model)$/.test(k)) continue;   // ზუსტი მონაცემები უკვე გვაქვს
+        rows.push([descTr(DESC_LABELS[k]), Array.isArray(v) ? descTr(v) : descUnits(String(v))]);
+    }
+    for (const r of tech) if (!rows.some(x => x[0] === r[0])) rows.push(r);
     for (const k of ['purpose', 'usage', 'care', 'safety', 'note']) {
         const v = pick(k);
         if (v && !(k === 'note' && rows.some(r => r[0] === descTr(DESC_LABELS.note)))) rows.push([descTr(DESC_LABELS[k]), v]);
     }
-    return { lead, rows };
+    return { lead, rows, techCount: rows.length - ['purpose', 'usage', 'care', 'safety', 'note'].filter(k => pick(k)).length };
 }
 
 // მოკლე აღწერა (პროდუქტის ზედა ნაწილისთვის) — პირველი აბზაცი
@@ -294,12 +316,21 @@ function productDetailsSectionHTML(prod) {
     // პირველი აბზაცი უკვე ჩანს ფასის ქვემოთ — აქ ვაჩვენებთ დანარჩენს
     const rest = (d.lead || '').split(/\n\s*\n/).slice(1).join('\n\n').trim();
     if (!rest && !d.rows.length) return '';
+    const hasTech = productTechSpecs(prod).length > 0;
+    const techRows = hasTech ? d.rows.slice(0, d.techCount) : [];
+    const infoRows = hasTech ? d.rows.slice(d.techCount) : d.rows;
+    const table = (rows) => `<dl class="pd-table">${rows.map(r => `<div class="pd-row"><dt>${escapeHtml(r[0])}</dt><dd>${escapeHtml(r[1])}</dd></div>`).join('')}</dl>`;
     return `
         <section class="block pd-desc" aria-labelledby="pd-desc-h">
+            ${hasTech ? `<div class="pd-desc-card pd-tech">
+                <h2>${escapeHtml(getLangText('ტექნიკური მახასიათებლები', 'Technical specifications', 'Технические характеристики'))}</h2>
+                ${table(techRows)}
+                <p class="pd-note">${escapeHtml(getLangText('მონაცემები მწარმოებლის ინფორმაციით; შესაძლოა მცირედ განსხვავდებოდეს.', 'Data according to the manufacturer; may differ slightly.', 'Данные производителя; возможны небольшие отличия.'))}</p>
+            </div>` : ''}
             <div class="pd-desc-card">
                 <h2 id="pd-desc-h">${escapeHtml(descTr(DESC_LABELS.lead))}</h2>
                 ${rest ? `<p class="pd-lead">${escapeHtml(rest)}</p>` : ''}
-                ${d.rows.length ? `<dl class="pd-table">${d.rows.map(r => `<div class="pd-row"><dt>${escapeHtml(r[0])}</dt><dd>${escapeHtml(r[1])}</dd></div>`).join('')}</dl>` : ''}
+                ${infoRows.length ? table(infoRows) : ''}
             </div>
         </section>`;
 }
