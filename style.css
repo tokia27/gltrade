@@ -1442,3 +1442,24 @@ body.gb-noscroll { overflow: hidden; }
 .gb-sc-arrow { width: 34px; height: 34px; border-radius: 50%; background: #3B2A00; color: #FBE08A; display: grid; place-items: center; flex: none; }
 .gb-sc-arrow .ic { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) { .gb-sc-build { animation: none; } }
+
+/* ---------- პროდუქტის დეტალური აღწერა (აღწერა / მახასიათებლები) ---------- */
+.pd-desc { padding-top: 28px; }
+.pd-desc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; }
+.pd-desc-card h2 { font-size: 22px; font-weight: 800; margin: 0 0 6px; }
+.pd-desc-card h2::after { content: ""; display: block; width: 44px; height: 3px; border-radius: 3px; margin-top: 10px; background: var(--accent); }
+.pd-lead { color: var(--ink); font-size: 15px; line-height: 1.7; white-space: pre-line; margin: 16px 0 4px; max-width: 900px; }
+.pd-table { margin: 18px 0 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.pd-row { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; }
+.pd-row + .pd-row { border-top: 1px solid var(--line); }
+.pd-row:nth-child(odd) { background: var(--surface-2, rgba(127, 127, 127, .04)); }
+.pd-row dt { padding: 13px 18px; font-weight: 700; color: var(--muted); font-size: 14px; }
+.pd-row dd { margin: 0; padding: 13px 18px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+@media (max-width: 760px) {
+  .pd-desc { padding-top: 18px; }
+  .pd-desc-card { padding: 18px 16px; border-radius: 18px; }
+  .pd-desc-card h2 { font-size: 19px; }
+  .pd-row { grid-template-columns: 1fr; }
+  .pd-row dt { padding: 12px 14px 2px; font-size: 13px; }
+  .pd-row dd { padding: 0 14px 12px; }
+}

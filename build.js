@@ -27,9 +27,9 @@ const SKIP = new Set(['.git', '.github', '_site', 'node_modules', 'build.js', 'p
 // ყოველ ატვირთვაზე ახალი ვერსია (?v=...) — რომ ბრაუზერმა ძველი app.js / style.css არ გამოიყენოს
 const BUILD_V = Date.now().toString(36);
 const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
-    .replace(/(src|href)="\/(app\.js|products\.js|categories\.js|style\.css)"/g, `$1="/$2?v=${BUILD_V}"`);
+    .replace(/(src|href)="\/(app\.js|products\.js|categories\.js|desc-types\.js|descriptions\.js|style\.css)"/g, `$1="/$2?v=${BUILD_V}"`);
 // პროდუქტები, კატეგორიები და საიტის კოდი — იმავე თანმიმდევრობით, როგორც index.html-ში
-const appCode = ['products.js', 'categories.js', 'app.js']
+const appCode = ['products.js', 'categories.js', 'desc-types.js', 'descriptions.js', 'app.js']
     .map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
 
 // ---------- app.js-ის გაშვება ბრაუზერის გარეშე ----------

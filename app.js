@@ -2560,8 +2560,10 @@ function productDetailsHTML(prod, presetQty, headingTag) {
     const available = prod.inStock !== false;
     const name = productName(prod);
 
-    let descText = '';
-    if (prod.description && typeof prod.description === 'object' && !Array.isArray(prod.description)) descText = getTranslatedText(prod.description);
+    // მოკლე აღწერა — descriptions.js-დან (თუ ჩატვირთულია)
+    let descText = typeof productShortDesc === 'function' ? productShortDesc(prod) : '';
+    if (descText) { /* უკვე გვაქვს */ }
+    else if (prod.description && typeof prod.description === 'object' && !Array.isArray(prod.description)) descText = getTranslatedText(prod.description);
     else if (Array.isArray(prod.description)) descText = prod.description.join(', ');
     else descText = prod.description || (productSubcategory(prod) === 'chocolate' && /lindt/i.test(productName(prod)) ? getLangText('ორიგინალი შვეიცარიული Lindt შოკოლადი — საუკეთესო საახალწლო საჩუქარი, ფასდაკლებით.', 'Original Swiss Lindt chocolate — a perfect New Year gift, on sale.', 'Оригинальный швейцарский шоколад Lindt — лучший новогодний подарок, со скидкой.') : productCategory(prod) === normalizeCategoryValue(SEASONAL_PROMO.cat) ? getLangText('საახალწლო დეკორაცია — ფასდაკლებით.', 'New Year decoration — on sale.', 'Новогодний декор — со скидкой.') : t('defaultDesc'));
 
@@ -3843,6 +3845,7 @@ function productPageHTML(prod) {
     return `
         <nav class="crumbs" aria-label="ნავიგაციის ბილიკი">${crumbs.join('<span>/</span>')}</nav>
         <div class="product-page-card">${productDetailsHTML(prod, 1, 'h1')}</div>
+        ${typeof productDetailsSectionHTML === 'function' ? productDetailsSectionHTML(prod) : ''}
         ${similar.length ? `
         <section class="block similar">
             <div class="block-head"><h2>${escapeHtml(getLangText('მსგავსი პროდუქცია', 'Similar products', 'Похожие товары'))}</h2>
