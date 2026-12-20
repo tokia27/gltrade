@@ -11,6 +11,12 @@ const CATEGORIES = [
         ['ny_nutcracker', 'მაკნატუნები'], ['ny_lights', 'განათება'], ['ny_lamp', 'საახალწლო სანათები'],
         ['ny_fireplace', 'ბუხრები'], ['chocolate', 'შოკოლადი Lindt Lindor'], ['ny_other', 'სხვადასხვა საახალწლო პროდუქცია']
     ] },
+    { id: 'coffee_equipment', icon: 'coffee', name: { ka: 'ყავის აპარატები', en: 'Coffee machines', ru: 'Кофемашины' }, subs: [
+        ['coffee_machines', 'ესპრესოს და ავტომატური აპარატები'], ['coffee_filter_machines', 'ფილტრის ყავის აპარატები'],
+        ['coffee_grinders', 'ყავის საფქვავები'], ['milk_frothers', 'რძის ამომყვანები'],
+        ['coffee_brewers', 'ყავის სახარშები და ფრენჩ პრესები'], ['coffee_cups', 'ყავის ჭიქები და თერმოსები'],
+        ['coffee_filters', 'ყავის ფილტრები'], ['coffee_care', 'ყავის აპარატის მოვლის საშუალებები']
+    ] },
     { id: 'paper', icon: 'file', name: { ka: 'ქაღალდის პროდუქცია', en: 'Paper products', ru: 'Бумажная продукция' }, subs: [
         ['binding_cover', 'ასაკინძი ყდა'], ['color paper', 'ფერადი ქაღალდი'], ['print_paper', 'საბეჭდი ქაღალდი'],
         ['watercolor', 'აკვარელის ქაღალდი'], ['termo_paper', 'თერმო ქაღალდი'], ['label', 'ლეიბლი'],
@@ -102,11 +108,7 @@ const CATEGORIES = [
         ['disposable_tableware', 'ერთჯერადი ჭურჭელი'], ['disposable_cups', 'ერთჯერადი ჭიქები და აქსესუარები'], ['packaging', 'შესაფუთი მასალები'], ['disposable_containers', 'ერთჯერადი კონტეინერები']
     ] },
     { id: 'Office Food', icon: 'coffee', name: { ka: 'საოფისე კვება', en: 'Office food & drinks', ru: 'Офисное питание' }, subs: [
-        ['chocolate', 'შოკოლადი Lindt Lindor'], ['tea', 'ჩაი'], ['coffe', 'ყავა'], ['disposable coffee', 'ერთჯერადი ყავა'], ['coffee_all', 'ყავის აპარატები'],
-            ['coffee_machines', 'ესპრესოს და ავტომატური აპარატები', 'coffee_all'], ['coffee_filter_machines', 'ფილტრის ყავის აპარატები', 'coffee_all'],
-            ['coffee_grinders', 'ყავის საფქვავები', 'coffee_all'], ['milk_frothers', 'რძის ამომყვანები', 'coffee_all'],
-            ['coffee_brewers', 'ყავის სახარშები და ფრენჩ პრესები', 'coffee_all'], ['coffee_cups', 'ყავის ჭიქები და თერმოსები', 'coffee_all'],
-            ['coffee_filters', 'ყავის ფილტრები', 'coffee_all'], ['coffee_care', 'ყავის აპარატის მოვლის საშუალებები', 'coffee_all'],
+        ['chocolate', 'შოკოლადი Lindt Lindor'], ['tea', 'ჩაი'], ['coffe', 'ყავა'], ['disposable coffee', 'ერთჯერადი ყავა'],
         ['sugar', 'შაქარი და დამატკბობელი'], ['drink', 'წყალი და სასმელები'], ['Snakes', 'სნექები']
     ] },
     // 18+ — კატეგორიის მთავარ გვერდზე ყოველ შესვლაზე ჩნდება კითხვა „ხართ თუ არა სრულწლოვანი?“ (app.js: AGE_GATE)
