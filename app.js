@@ -833,6 +833,194 @@ function subGroupOpen(node, sub) {
 function hasOptions(prod) {
     return (prod.sizes && prod.sizes.length) || (prod.colors && prod.colors.length) || (prod.brands && prod.brands.length > 1);
 }
+// =====================================================================
+// ზომის არჩევა — ერთი და იგივე პროდუქტის ზომები ერთ ბარათად
+// ---------------------------------------------------------------------
+//  • products.js არ იცვლება: ყოველი ზომა ისევ ცალკე პროდუქტია (თავისი კოდი, ფასი, ფოტო, მისამართი),
+//    ამიტომ კალათა, შეკვეთა და ინვოისი ზუსტ პროდუქტს იღებს.
+//  • ერთიანდება მხოლოდ მაშინ, თუ ქვეკატეგორია და დასახელება ერთნაირია და განსხვავდება მარტო ზომა
+//    (S/M/L, პატარა/დიდი, 500მლ/1ლ, 20სმ/25სმ) — ან ზომა და ფერი. ახალი ზომა ადმინ-პანელიდან თავისით ჩადგება.
+//  • VARIANT_SKIP — რაც არ უნდა გაერთიანდეს; VARIANT_COLOR — ფერი, რომელიც დასახელებაში არ წერია.
+// =====================================================================
+const VARIANT_SKIP = { cats: ['new_year', 'network_equipment'], subs: ['tea', 'map'], ids: [884, 886, 1268, 1269, 1270] };
+const VARIANT_COLOR = { 1627: 'ლურჯი', 1628: 'ლურჯი', 1629: 'ლურჯი' };
+const V_COLORS = {
+    'შავი': ['Black', 'Чёрный'], 'თეთრი': ['White', 'Белый'], 'ლურჯი': ['Blue', 'Синий'], 'წითელი': ['Red', 'Красный'],
+    'მწვანე': ['Green', 'Зелёный'], 'ყვითელი': ['Yellow', 'Жёлтый'], 'ვარდისფერი': ['Pink', 'Розовый'], 'ნაცრისფერი': ['Grey', 'Серый'],
+    'ცისფერი': ['Light blue', 'Голубой'], 'იისფერი': ['Purple', 'Фиолетовый'], 'ნარინჯისფერი': ['Orange', 'Оранжевый'],
+    'სტაფილოსფერი': ['Orange', 'Оранжевый'], 'ყავისფერი': ['Brown', 'Коричневый'], 'გამჭვირვალე': ['Clear', 'Прозрачный']
+};
+const V_WORDS = { 'ვიწრო': ['Narrow', 'Узкий'], 'პატარა': ['Small', 'Маленький'], 'საშუალო': ['Medium', 'Средний'], 'განიერი': ['Wide', 'Широкий'], 'დიდი': ['Large', 'Большой'] };
+const V_LETTERS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', 'XXXL', '3XL'];
+const V_UNITS = { 'მლ': ['vol', 1, 'ml', 'мл'], 'ლიტ': ['vol', 1000, 'L', 'л'], 'ლ': ['vol', 1000, 'L', 'л'], 'გრ': ['wt', 1, 'g', 'г'], 'გ': ['wt', 1, 'g', 'г'], 'კგ': ['wt', 1000, 'kg', 'кг'], 'მმ': ['len', 1, 'mm', 'мм'], 'სმ': ['len', 10, 'cm', 'см'], 'მ': ['len', 1000, 'm', 'м'] };
+const V_PRE = '(^|[\\s\\-\\/(,])', V_POST = '(?=$|[\\s\\-\\/,.;)])';
+const V_NUM = '\\d+(?:[.,]\\d+)?(?:\\s?[*xXхХ×]\\s?\\d+(?:[.,]\\d+)?)*';
+const V_RE = {
+    letter: new RegExp(V_PRE + '(' + V_LETTERS.join('|') + ')' + V_POST, 'g'),
+    word: new RegExp(V_PRE + '(' + Object.keys(V_WORDS).join('|') + ')' + V_POST, 'g'),
+    unit: new RegExp(V_PRE + '(' + V_NUM + '\\s?(?:მლ|ლიტ|ლ|სმ|მმ|მ|გრ|გ|კგ))' + V_POST, 'g'),
+    color: new RegExp(V_PRE + '(' + Object.keys(V_COLORS).join('|') + ')' + V_POST, 'g')
+};
+function variantParse(p) {
+    let name = String((p.title && p.title.ka) || '');
+    const size = [], colors = [];
+    let sig = '', rank = 0;
+    Object.keys(V_RE).forEach(kind => {
+        name = name.replace(V_RE[kind], (m, pre, v) => {
+            if (kind === 'color') { colors.push(v); return pre + ' '; }
+            let type = kind, n = 0;
+            if (kind === 'letter') n = V_LETTERS.indexOf(v);
+            else if (kind === 'word') n = Object.keys(V_WORDS).indexOf(v);
+            else {
+                const u = V_UNITS[v.replace(/^[\d.,\s*xXхХ×]+/, '')];
+                type = u[0];
+                n = v.match(/\d+(?:[.,]\d+)?/g).reduce((s, x) => s * parseFloat(x.replace(',', '.')), 1) * u[1];
+            }
+            if (!size.length) rank = n;
+            size.push(v.replace(/\s+/g, ' '));
+            sig += type + ';';
+            return pre + ' ';
+        });
+    });
+    return { size: size.join(' / '), sig, rank, color: VARIANT_COLOR[p.id] || colors.join(' / '), base: name.toLowerCase().replace(/[(),.\s]+/g, ' ').trim() };
+}
+let _variantMap = null;
+function variantMap() {
+    if (_variantMap) return _variantMap;
+    const groups = {}, map = new Map();
+    (typeof products !== 'undefined' ? products : []).forEach(p => {
+        const cat = productCategory(p), sub = productSubcategory(p);
+        if (VARIANT_SKIP.cats.includes(cat) || VARIANT_SKIP.subs.includes(sub) || VARIANT_SKIP.ids.includes(p.id)) return;
+        if ((p.sizes && p.sizes.length) || (p.colors && p.colors.length) || (p.brands && p.brands.length > 1)) return;
+        const v = variantParse(p);
+        // „h=15“ ტიპის დასახელებებში ზომები სხვადასხვა მოდელს აღნიშნავს
+        if (!v.size || !v.base || /[a-z]\s*=/i.test(v.base)) return;
+        const key = [cat, sub, v.base, v.sig, (p.brands || []).map(b => (b && (b.name || b.ka)) || b).join()].join('|');
+        (groups[key] = groups[key] || []).push({ id: p.id, prod: p, size: v.size, rank: v.rank, color: v.color, type: v.sig.split(';')[0] });
+    });
+    Object.keys(groups).forEach(key => {
+        const items = groups[key];
+        const uniq = f => [...new Set(items.map(f))];
+        const colors = uniq(x => x.color);
+        if (uniq(x => x.size).length < 2) return;
+        if (uniq(x => x.size + '|' + x.color).length !== items.length) return; // ერთნაირი ზომა ორჯერ — ვერ გავარჩევთ
+        if (colors.length > 1 && colors.includes('')) return;
+        const sizes = uniq(x => x.size).sort((a, b) => items.find(x => x.size === a).rank - items.find(x => x.size === b).rank);
+        const g = { key, items, sizes, colors: colors.length > 1 ? colors : [], type: items[0].type };
+        items.forEach(x => map.set(x.id, g));
+    });
+    return (_variantMap = map);
+}
+function variantGroup(prod) { return (prod && !prod.variantSingle && variantMap().get(prod.id)) || null; }
+// სიაში ერთი ჯგუფიდან ერთი ბარათი რჩება. თუ ძებნამ ჯგუფიდან მხოლოდ ერთი იპოვა (მაგ. კოდით) — ზუსტად ის ჩანს
+function collapseVariants(list) {
+    const n = new Map(), seen = new Map();
+    list.forEach(p => { const g = variantGroup(p); if (g) n.set(g, (n.get(g) || 0) + 1); });
+    const out = [];
+    list.forEach(p => {
+        const g = variantGroup(p);
+        if (!g) { out.push(p); return; }
+        if (n.get(g) === 1) { out.push(Object.assign(Object.create(p), { variantSingle: true })); return; }
+        if (!seen.has(g)) { seen.set(g, out.length); out.push(p); }
+        else if (out[seen.get(g)].inStock === false && p.inStock !== false) out[seen.get(g)] = p;
+    });
+    return out;
+}
+function variantCount(list) {
+    const seen = new Set();
+    return list.filter(p => { const g = variantGroup(p); if (!g) return true; if (seen.has(g)) return false; seen.add(g); return true; }).length;
+}
+function variantText(v) {
+    if (currentLang === 'ka') return v;
+    const i = currentLang === 'ru' ? 1 : 0;
+    return v.split(' / ').map(x => {
+        if (V_COLORS[x]) return V_COLORS[x][i];
+        if (V_WORDS[x]) return V_WORDS[x][i];
+        const m = x.match(/^([\d.,\s*xXхХ×]+)([ა-ჰ]+)$/);
+        return m && V_UNITS[m[2]] ? m[1].trim() + ' ' + V_UNITS[m[2]][2 + i] : x;
+    }).join(' / ');
+}
+function variantLabel(g) {
+    if (g.type === 'vol') return getLangText('მოცულობა', 'Volume', 'Объём');
+    if (g.type === 'wt') return getLangText('წონა', 'Weight', 'Вес');
+    return getLangText('ზომა', 'Size', 'Размер');
+}
+// საერთო სახელი ზომის (და ფერის, თუ ისიც ირჩევა) გარეშე
+function variantBaseName(prod, g) {
+    let s = productName(prod);
+    if (currentLang === 'ka') {
+        ['letter', 'word', 'unit'].concat(g.colors.length ? ['color'] : []).forEach(k => { s = s.replace(V_RE[k], '$1'); });
+    } else {
+        s = s.replace(/\((XS|S|M|L|XL|XXL|XXXL|2XL|3XL)\)/g, '').replace(/(^|[\s(,])\d+(?:[.,]\d+)?(?:\s?[*xх×]\s?\d+(?:[.,]\d+)?)*\s?(?:ml|l|g|gr|kg|mm|cm|мл|л|г|гр|кг|мм|см)(?=$|[\s,.;)])/gi, '$1');
+    }
+    s = s.replace(/\(\s*[,;]?\s*\)/g, '').replace(/\s+([,;.)])/g, '$1').replace(/([,;])(?:\s*[,;.])+/g, '$1').replace(/\s{2,}/g, ' ').replace(/^[\s,;\-]+|[\s,;.\-]+$/g, '');
+    return s || productName(prod);
+}
+// variantPending — ჯგუფი გახსნილია, მაგრამ ზომა ჯერ არ არის არჩეული; variantClick — ბარათიდან გახსნის ნიშანი
+let variantPending = null, variantClick = null;
+function openVariantCard(event, id) {
+    const g = variantGroup(findProduct(id));
+    variantClick = g ? g.key : null;
+    const r = go(event, productPath(id));
+    variantClick = null;
+    return r;
+}
+function variantPickerHTML(prod) {
+    const g = variantGroup(prod);
+    if (!g) return '';
+    const cur = g.items.find(x => x.id === prod.id);
+    const pending = variantPending === g.key;
+    const btn = (axis, val, on, item) => {
+        const off = !item || item.prod.inStock === false;
+        return `<button type="button" class="v-btn${on ? ' on' : ''}${off ? ' off' : ''}" data-v="${escapeHtml(axis + ':' + val)}" aria-pressed="${on}" ${off ? 'disabled' : ''} onclick="pickVariant(${prod.id}, '${axis}', this.dataset.v)">${escapeHtml(variantText(val))}</button>`;
+    };
+    const colors = g.colors.map(c => {
+        const list = g.items.filter(x => x.color === c);
+        return btn('color', c, c === cur.color, list.find(x => x.prod.inStock !== false) || list[0]);
+    }).join('');
+    const sizes = g.sizes.map(s => btn('size', s, !pending && s === cur.size, g.items.find(x => x.size === s && (!g.colors.length || x.color === cur.color)))).join('');
+    return `<div class="v-pick">
+        ${colors ? `<div class="v-row" role="group" aria-label="${escapeHtml(t('lblColor'))}"><span class="v-lbl">${escapeHtml(t('lblColor'))}</span><div class="v-btns">${colors}</div></div>` : ''}
+        <div class="v-row" role="group" aria-label="${escapeHtml(variantLabel(g))}"><span class="v-lbl">${escapeHtml(variantLabel(g))}</span><div class="v-btns">${sizes}</div>
+        <p class="v-err" id="v-err-${prod.id}" aria-live="polite"></p></div>
+    </div>`;
+}
+function pickVariant(fromId, axis, data) {
+    const g = variantGroup(findProduct(fromId));
+    if (!g) return;
+    const val = data.slice(axis.length + 1);
+    const cur = g.items.find(x => x.id === fromId);
+    const ok = x => x.prod.inStock !== false;
+    let next;
+    if (axis === 'size') {
+        next = g.items.find(x => x.size === val && (!g.colors.length || x.color === cur.color));
+        if (next) variantPending = null;
+    } else {
+        const list = g.items.filter(x => x.color === val);
+        next = list.find(x => x.size === cur.size && ok(x));
+        if (!next) { next = list.find(ok) || list[0]; if (next) variantPending = g.key; }
+    }
+    if (!next) return;
+    const qtyEl = document.getElementById(`modal-qty-${fromId}`);
+    const qty = Math.max(1, parseInt(qtyEl && qtyEl.value, 10) || 1);
+    let root;
+    if (currentProductPageId === fromId && document.getElementById('product-page').classList.contains('active-section')) {
+        root = document.getElementById('product-page-body');
+        currentProductPageId = next.id;
+        root.innerHTML = productPageHTML(next.prod);
+        setUrl(productPath(next.id), true);
+        updateHead(productMeta(next.prod));
+    } else {
+        root = document.getElementById('modal-body');
+        root.innerHTML = productDetailsHTML(next.prod, qty, 'h2');
+    }
+    const q = document.getElementById(`modal-qty-${next.id}`);
+    if (q) q.value = qty;
+    updateModalPrice(next.id);
+    const b = [...root.querySelectorAll('.v-btn')].find(x => x.dataset.v === data);
+    if (b) b.focus({ preventScroll: true });
+}
+
 // 200 ₾-იანი ლიმიტი ეხება მხოლოდ ქვეკატეგორიას „საბეჭდი ქაღალდი“ (print_paper)
 const PRINT_PAPER_SUB = 'print_paper';
 const PAPER_MIN = 200;
@@ -1483,7 +1671,7 @@ const categoryCountCache = {};
 function categoryCount(catId) {
     if (catId in categoryCountCache) return categoryCountCache[catId];
     const list = typeof products !== 'undefined' ? products : [];
-    const n = catId === 'all' ? list.length : list.filter(p => productInCat(p, catId)).length;
+    const n = variantCount(catId === 'all' ? list : list.filter(p => productInCat(p, catId)));
     categoryCountCache[catId] = n;
     return n;
 }
@@ -1523,7 +1711,7 @@ function getCatalogList() {
     }
     // მარაგში არმყოფი პროდუქტები ბოლოში
     if (s === 'default') list.sort((a, b) => (a.inStock === false) - (b.inStock === false));
-    return list;
+    return collapseVariants(list);
 }
 
 // ქვეკატეგორიაში პროდუქტების ჯგუფების რიგი — ახალი პროდუქტიც დასახელებით თავის ჯგუფში ჩადგება
@@ -2166,7 +2354,11 @@ function renderProducts(productList) {
 function productCardHTML(prod) {
     const imgs = productImages(prod);
     const available = prod.inStock !== false;
-    const name = productName(prod);
+    const vg = variantGroup(prod);
+    const name = vg ? variantBaseName(prod, vg) : productName(prod);
+    const vMin = vg ? Math.min(...vg.items.map(x => Number(x.prod.price) || 0)) : 0;
+    const vFrom = vg && vg.items.some(x => Number(x.prod.price) !== vMin);
+    const open = vg ? `openVariantCard(event, ${prod.id})` : `go(event, '${productPath(prod.id)}')`;
     if (!(prod.id in currentImageIndexes)) currentImageIndexes[prod.id] = 0;
     const idx = Math.min(currentImageIndexes[prod.id], imgs.length - 1);
     return `
@@ -2175,21 +2367,22 @@ function productCardHTML(prod) {
             ${available ? '' : `<span class="p-badge">${escapeHtml(t('outOfStock'))}</span>`}
             ${isLimitedStock(prod) ? `<span class="p-badge limited">${escapeHtml(t('limitedStock'))}</span>` : ''}
             ${isPromoProduct(prod) ? `<span class="sale-badge">-${prod.promo}%</span>` : ''}
-            <a class="p-img-link" href="${productPath(prod.id)}" onclick="return go(event, '${productPath(prod.id)}')" tabindex="-1" aria-hidden="true"><img id="card-img-${prod.id}" src="${escapeHtml(imgs[idx])}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="imgFallback(this)"></a>
+            <a class="p-img-link" href="${productPath(prod.id)}" onclick="return ${open}" tabindex="-1" aria-hidden="true"><img id="card-img-${prod.id}" src="${escapeHtml(imgs[idx])}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" onerror="imgFallback(this)"></a>
             ${imgs.length > 1 ? `
                 <button type="button" class="slide prev" onclick="event.stopPropagation(); changeImage(${prod.id}, -1)" aria-label="წინა ფოტო">${icon('back')}</button>
                 <button type="button" class="slide next" onclick="event.stopPropagation(); changeImage(${prod.id}, 1)" aria-label="შემდეგი ფოტო">${icon('chevr')}</button>` : ''}
         </div>
         <div class="p-body">
-            <h3 class="p-name"><a href="${productPath(prod.id)}" onclick="return go(event, '${productPath(prod.id)}')">${escapeHtml(name)}</a></h3>
+            <h3 class="p-name"><a href="${productPath(prod.id)}" onclick="return ${open}">${escapeHtml(name)}</a></h3>
+            ${vg ? `<p class="v-card">${escapeHtml(variantLabel(vg))}: ${vg.sizes.slice(0, 4).map(x => escapeHtml(variantText(x))).join(' · ')}${vg.sizes.length > 4 ? ` +${vg.sizes.length - 4}` : ''}</p>` : ''}
             <div class="qty">
                 <button type="button" onclick="stepQty('qty-${prod.id}', -1)" aria-label="შემცირება" ${available ? '' : 'disabled'}>${icon('minus')}</button>
                 <input type="number" id="qty-${prod.id}" value="1" min="1" max="999" inputmode="numeric" aria-label="რაოდენობა" ${available ? '' : 'disabled'}>
                 <button type="button" onclick="stepQty('qty-${prod.id}', 1)" aria-label="გაზრდა" ${available ? '' : 'disabled'}>${icon('plus')}</button>
             </div>
             <div class="p-foot">
-                <span class="p-price-wrap"><span class="p-price">${money(prod.price)}<small>₾</small></span>${isPromoProduct(prod) ? `<s class="old-price">${money(prod.oldPrice)} ₾</s>` : ''}</span>
-                <button type="button" class="cart-icon-btn" onclick="quickAdd(${prod.id}, this)" aria-label="${escapeHtml(available ? t('addToCart') : t('outOfStock'))}" ${available ? '' : 'disabled'}>${icon('cart')}</button>
+                <span class="p-price-wrap"><span class="p-price">${money(vg ? vMin : prod.price)}<small>${vFrom ? getLangText('₾-დან', '₾ +', '₾ +') : '₾'}</small></span>${isPromoProduct(prod) && !vFrom ? `<s class="old-price">${money(prod.oldPrice)} ₾</s>` : ''}</span>
+                <button type="button" class="cart-icon-btn" ${vg ? 'data-v="1" ' : ''}onclick="quickAdd(${prod.id}, this)" aria-label="${escapeHtml(available ? t('addToCart') : t('outOfStock'))}" ${available ? '' : 'disabled'}>${icon('cart')}</button>
             </div>
         </div>
     </article>`;
@@ -2296,7 +2489,7 @@ function subCount(catId, subId) {
     if (key in subCountCache) return subCountCache[key];
     const cid = normalizeCategoryValue(catId), sid = normalizeCategoryValue(subId);
     const list = typeof products !== 'undefined' ? products : [];
-    return (subCountCache[key] = list.filter(p => productInSub(p, cid, sid)).length);
+    return (subCountCache[key] = variantCount(list.filter(p => productInSub(p, cid, sid))));
 }
 function renderCatSheet() {
     const box = document.getElementById('cat-sheet-list');
@@ -2549,6 +2742,8 @@ function openProductModal(productId, presetQty) {
     const page = document.getElementById('product-page-body');
     if (page) page.innerHTML = '';
     currentProductPageId = null;
+    variantPending = variantClick;
+    variantClick = null;
     body.innerHTML = productDetailsHTML(prod, presetQty, 'h2');
     updateModalPrice(prod.id);
     openModal('product-modal');
@@ -2558,7 +2753,9 @@ function productDetailsHTML(prod, presetQty, headingTag) {
     const h = headingTag || 'h2';
     const imgs = productImages(prod);
     const available = prod.inStock !== false;
-    const name = productName(prod);
+    const vg = variantGroup(prod);
+    const vWait = !!vg && variantPending === vg.key;
+    const name = vWait ? variantBaseName(prod, vg) : productName(prod);
 
     // მოკლე აღწერა — descriptions.js-დან (თუ ჩატვირთულია)
     let descText = typeof productShortDesc === 'function' ? productShortDesc(prod) : '';
@@ -2585,11 +2782,11 @@ function productDetailsHTML(prod, presetQty, headingTag) {
                 <div class="m-meta">
                     <span class="chip-s ${available ? 'in' : 'out'}">${icon(available ? 'check' : 'x')}${escapeHtml(available ? t('inStock') : t('outOfStock'))}</span>
                     ${isLimitedStock(prod) ? `<span class="chip-s limited">${escapeHtml(t('limitedStock'))}</span>` : ''}
-                    <span class="chip-s">${escapeHtml(t('barcodeLabel'))} ${escapeHtml(prod.barcode || '—')}</span>
+                    <span class="chip-s">${escapeHtml(t('barcodeLabel'))} ${escapeHtml(vWait ? '—' : prod.barcode || '—')}</span>
                 </div>
                 <p class="m-desc">${escapeHtml(descText)}</p>
                 ${typeof productKeySpecsHTML === 'function' ? productKeySpecsHTML(prod) : ''}
-                ${brandHTML}${sizeHTML}${colorHTML}
+                ${brandHTML}${sizeHTML}${colorHTML}${variantPickerHTML(prod)}
                 <div class="m-buy">
                     <div class="qty">
                         <button type="button" onclick="stepQty('modal-qty-${prod.id}', -1)" aria-label="შემცირება" ${available ? '' : 'disabled'}>${icon('minus')}</button>
@@ -2661,7 +2858,10 @@ function quickAdd(productId, btn, fixedQty) {
     const qty = fixedQty || Math.max(1, parseInt(input && input.value, 10) || 1);
 
     // ზომის / ფერის არჩევა საჭიროა — ვხსნით ფანჯარას
-    if (hasOptions(prod)) {
+    const vg = variantGroup(prod);
+    if (hasOptions(prod) || vg) {
+        // ძებნით ნაპოვნი ერთი კონკრეტული ზომა უკვე არჩეულია; ჯგუფის ბარათზე ზომა მომხმარებელმა უნდა აირჩიოს
+        variantClick = vg && btn && btn.dataset.v ? vg.key : null;
         openProductModal(productId, qty);
         return;
     }
@@ -2680,6 +2880,15 @@ function addToCartFromModal(productId) {
     if (!prod) return;
     if (prod.inStock === false) {
         toast(t('outOfStockMsg'), 'error');
+        return;
+    }
+    const vg = variantGroup(prod);
+    if (vg && variantPending === vg.key) {
+        const err = document.getElementById(`v-err-${productId}`);
+        if (err) {
+            err.textContent = getLangText(`აირჩიეთ: ${variantLabel(vg).toLowerCase()}`, `Please choose: ${variantLabel(vg).toLowerCase()}`, `Выберите: ${variantLabel(vg).toLowerCase()}`);
+            err.parentNode.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
         return;
     }
     const qtyInput = document.getElementById(`modal-qty-${productId}`);
@@ -3840,8 +4049,9 @@ function productPageHTML(prod) {
         `<a href="${PAGE_PATHS.catalog}" onclick="return go(event, '${PAGE_PATHS.catalog}')">${escapeHtml(getLangText('პროდუქცია', 'Products', 'Продукция'))}</a>`];
     if (catObj) crumbs.push(`<a href="${catPath(catObj.id)}" onclick="return go(event, '${catPath(catObj.id)}')">${escapeHtml(getTranslatedText(catObj.name))}</a>`);
     if (catObj && subObj) crumbs.push(`<a href="${catPath(catObj.id, subObj[0])}" onclick="return go(event, '${catPath(catObj.id, subObj[0])}')">${escapeHtml(subObj[1])}</a>`);
-    const similar = (typeof products !== 'undefined' ? products : [])
-        .filter(p => p.id !== prod.id && productCategory(p) === productCategory(prod) && (!subObj || productSubcategory(p) === productSubcategory(prod)) && p.inStock !== false)
+    const vg = variantGroup(prod);
+    const similar = collapseVariants((typeof products !== 'undefined' ? products : [])
+        .filter(p => p.id !== prod.id && (!vg || variantGroup(p) !== vg) && productCategory(p) === productCategory(prod) && (!subObj || productSubcategory(p) === productSubcategory(prod)) && p.inStock !== false))
         .slice(0, 8);
     return `
         <nav class="crumbs" aria-label="ნავიგაციის ბილიკი">${crumbs.join('<span>/</span>')}</nav>
@@ -3860,6 +4070,10 @@ function openProductPage(id, opts) {
     if (!prod) { showNotFound(opts); return; }
     const pm = document.getElementById('product-modal');
     if (pm && pm.style.display === 'block') closeProductModal();
+    const vg = variantGroup(prod);
+    // იგივე გვერდის ხელახლა დახატვისას (მაგ. ენის შეცვლა) აურჩეველი ზომა აურჩევლად რჩება
+    if (currentProductPageId !== id || variantClick) variantPending = vg && variantClick === vg.key ? vg.key : null;
+    variantClick = null;
     const box = document.getElementById('product-page-body');
     if (box) box.innerHTML = productPageHTML(prod);
     currentProductPageId = id;
